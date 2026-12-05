@@ -5,11 +5,11 @@ export const key = "products";
 export const meta = {
   en: {
     title: "Parts catalogue — pulleys, gears, knobs, housings, shafts | Xingyoujia",
-    desc: "Ten representative precision parts with material, process, tolerance and finish: aluminium pulleys, bronze worm gears, anodised knobs, stainless sleeves, milled housings, heat sinks and motor shafts. Custom to drawing."
+    desc: "Fifteen representative parts with material, process, tolerance and finish: aluminium pulleys, bronze worm gears, knobs, milled housings, copper contact pins, welded brackets and moulded plastics. Custom to drawing."
   },
   zh: {
     title: "产品目录 — 滑轮、齿轮、旋钮、壳体、轴类 | 兴友佳",
-    desc: "十个代表性精密零件，含材料、工艺、公差与表面处理：铝滑轮、青铜蜗轮、阳极氧化旋钮、不锈钢定位套、铣削壳体、散热器与电机轴。可按图定制。"
+    desc: "十五个代表性零件，含材料、工艺、公差与表面处理：铝滑轮、青铜蜗轮、旋钮、铣削壳体、紫铜触点针、焊接支架与注塑塑料件。可按图定制。"
   }
 };
 
@@ -32,11 +32,11 @@ export function body(lang) {
     title: L(lang, "Parts we make,<br>or parts like them.", "我们做的零件，<br>或和它相似的零件。"),
     lead: L(
       lang,
-      "Ten parts that leave this shop regularly, with the material, route and tolerance printed on them. Your drawing will look different — the process behind it usually will not.",
-      "十个经常出厂的零件，材料、工艺与公差都写在卡上。你的图纸不会一样，但它背后的工艺通常一样。"
+      "Fifteen parts that leave this shop regularly — turned, milled, stamped, laser-cut and machined in plastics — each with the material, route and tolerance printed on it. Your drawing will look different; the process behind it usually will not.",
+      "十五个经常出厂的零件——车削、铣削、冲压、激光切割与工程塑料——材料、工艺与公差都写在卡上。你的图纸不会一样，但它背后的工艺通常一样。"
     ),
     meta: [
-      L(lang, "10 representative parts", "10 个代表零件"),
+      L(lang, products.length + " representative parts", products.length + " 个代表零件"),
       L(lang, "Custom to drawing", "可按图定制"),
       "±0.01 mm"
     ]
@@ -100,7 +100,7 @@ export function jsonld(lang) {
         "@type": "ListItem",
         position: i + 1,
         name: pick(p.name, lang),
-        url: "https://www.xingyoujia.com" + href(lang, "products") + "#p-" + p.slug
+        url: "https://www.xingyoujia.com" + (lang === "zh" ? "/zh/parts/" : "/parts/") + p.slug + "/"
       }))
     }
   ];

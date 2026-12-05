@@ -1,6 +1,6 @@
 import { site, stats } from "../config.mjs";
-import { timeline as tl } from "../data.mjs";
-import { pick, href, pageHero, quoteBand, statBand, timeline, arrow, eyebrow } from "../ui.mjs";
+import { timeline as tl, qualifications, team, capacity } from "../data.mjs";
+import { pick, href, pageHero, quoteBand, statBand, timeline, arrow, eyebrow, secHead } from "../ui.mjs";
 
 export const key = "about";
 export const meta = {
@@ -22,6 +22,89 @@ const gallery = [
   { img: "press-shop.webp", cap: { en: "Press shop — 5 to 160 tonnes", zh: "冲压车间 — 5 至 160 吨" } },
   { img: "sample-display.webp", cap: { en: "Showroom — parts by industry", zh: "样品间 — 按行业分类" } }
 ];
+
+function quals(lang) {
+  return `<section class="quals">
+  <div class="shell">
+    ${secHead(lang, {
+      num: "04",
+      eyebrow: L(lang, "Export & compliance", "出口与合规"),
+      title: L(lang, "The paperwork buyers actually ask for.", "买家真正会要的那几份文件。"),
+      lead: L(
+        lang,
+        "Certificates are cheap to print and expensive to earn. These are the ones that come with the shipment, not after three emails.",
+        "证书印起来便宜，挣起来贵。下面这些随货走，而不是要发三封邮件才拿到。"
+      )
+    })}
+    <ul class="quals__grid">
+      ${qualifications.map((q, i) => `<li data-reveal data-delay="${i % 3}">
+        <p class="quals__code">${q.code}</p>
+        <h3>${pick(q.name, lang)}</h3>
+        <p>${pick(q.note, lang)}</p>
+      </li>`).join("")}
+    </ul>
+  </div>
+</section>`;
+}
+
+function tcaps(lang) {
+  return `<section class="capacity">
+  <div class="shell capacity__in">
+    <div class="capacity__head" data-reveal>
+      ${eyebrow(L(lang, "Capacity", "产能"), "05")}
+      <h2>${L(lang, "What the floor can absorb this month.", "这个月车间能吃下多少。")}</h2>
+      <p class="lead">${L(
+        lang,
+        "Monthly capacity by process, planned weekly. Numbers are conservative — they already allow for setup time and inspection, not just cycle time.",
+        "按工序的月度产能，按周排产。数字偏保守：已经把调机与检验时间算进去了，不只是节拍时间。"
+      )}</p>
+    </div>
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="${L(lang, "Scrollable table", "可横向滚动表格")}">
+      <table class="tbl capacity__tbl">
+        <caption>${L(lang, "Monthly capacity by process", "按工序的月度产能")}</caption>
+        <thead><tr>
+          <th scope="col">${L(lang, "Process", "工序")}</th>
+          <th scope="col">${L(lang, "Equipment", "设备")}</th>
+          <th scope="col">${L(lang, "Monthly capacity", "月度产能")}</th>
+        </tr></thead>
+        <tbody>
+          ${capacity.map((r) => `<tr>
+            <th scope="row">${pick(r.process, lang)}</th>
+            <td>${r.units}</td>
+            <td class="num">${r.monthly}</td>
+          </tr>`).join("")}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>`;
+}
+
+function people(lang) {
+  return `<section class="team">
+  <div class="shell">
+    ${secHead(lang, {
+      num: "06",
+      eyebrow: L(lang, "The people", "团队"),
+      title: L(lang, "A hundred people, most of them still here.", "一百个人，大多数还在这里。"),
+      lead: L(
+        lang,
+        "Machinists, setters, inspectors and two people answering email. The floor has the final say on whether a tolerance is realistic.",
+        "机床操作、调机、检验，加上两位回邮件的人。公差是否现实，最终由车间说了算。"
+      )
+    })}
+    <ul class="team__grid">
+      ${team.map((t, i) => `<li data-reveal data-delay="${i % 3}">
+        <figure>
+          <img src="/assets/img/${t.img}" alt="${pick(t.cap, lang)}" width="1200" height="800" loading="lazy" decoding="async">
+          <figcaption>${pick(t.cap, lang)}</figcaption>
+        </figure>
+        <p>${pick(t.text, lang)}</p>
+      </li>`).join("")}
+    </ul>
+  </div>
+</section>`;
+}
 
 export function body(lang) {
   return pageHero(lang, {
@@ -103,6 +186,9 @@ export function body(lang) {
     </ol>
   </div>
 </section>` +
+    quals(lang) +
+    tcaps(lang) +
+    people(lang) +
     quoteBand(lang, {
       title: L(lang, "Come and see the floor.", "来看看车间。"),
       text: L(

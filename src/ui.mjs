@@ -7,6 +7,10 @@ export const other = (lang) => (lang === "zh" ? "en" : "zh");
 export const href = (lang, key) =>
   key ? (lang === "zh" ? "/zh/" + key + "/" : "/" + key + "/") : lang === "zh" ? "/zh/" : "/";
 export const altHref = (lang, key) => href(other(lang), key);
+export const partHref = (lang, slug) => (lang === "zh" ? "/zh/parts/" : "/parts/") + slug + "/";
+// Asset versions: bump both numbers whenever main.css or main.js change, so a cached
+// copy of one file never pairs with an older copy of the other.
+export const V = { css: "2", js: "2" };
 
 const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -15,14 +19,14 @@ export const arrow = (cls = "ico") =>
   '<svg class="' + cls + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 
 export const btn = (text, url, kind = "solid", extra = "") =>
-  '<a class="btn btn--' + kind + '" href="' + url + '"' + (extra ? " " + extra : "") + ">" +
+  '<a class="btn btn--' + kind + '" href="' + url + '"' + (kind === "solid" ? " data-magnet" : "") + (extra ? " " + extra : "") + ">" +
   "<span>" + text + "</span>" + arrow() + "</a>";
 
-export function head({ lang, key, title, desc, jsonld }) {
-  const h = href(lang, key);
+export function head({ lang, key, title, desc, jsonld, robots, path, alt }) {
+  const h = path || href(lang, key);
   const canonical = site.url + h;
-  const en = site.url + href("en", key);
-  const zh = site.url + href("zh", key);
+  const en = site.url + (alt ? alt.en : href("en", key));
+  const zh = site.url + (alt ? alt.zh : href("zh", key));
   const img = site.ogImage;
   const blocks = (jsonld || []).map(
     (b) => '<script type="application/ld+json">' + JSON.stringify(b, null, 2) + "</script>"
@@ -36,6 +40,7 @@ export function head({ lang, key, title, desc, jsonld }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
+${robots === "noindex" ? '<meta name="robots" content="noindex,follow">' : ""}
 <link rel="canonical" href="${canonical}">
 <link rel="alternate" hreflang="en" href="${en}">
 <link rel="alternate" hreflang="zh-CN" href="${zh}">
@@ -53,7 +58,7 @@ export function head({ lang, key, title, desc, jsonld }) {
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/main.css?v=1">
+<link rel="stylesheet" href="/assets/css/main.css?v=${V.css}">
 ${blocks.join("\n")}
 </head>`;
 }
@@ -143,15 +148,15 @@ export function footer(lang) {
 </footer>`;
 }
 
-export const layout = ({ lang, key, title, desc, jsonld, body }) =>
-  head({ lang, key, title, desc, jsonld }) +
+export const layout = ({ lang, key, title, desc, jsonld, body, robots, path, alt }) =>
+  head({ lang, key, title, desc, jsonld, robots, path, alt }) +
   '<body class="page page--' + (key || "home") + '">' +
   header(lang, key) +
   '<main id="main">' +
   body +
   "</main>" +
   footer(lang) +
-  '<script src="/assets/js/main.js?v=1" defer></script>\n</body>\n</html>';
+  '<script src="/assets/js/main.js?v=' + V.js + '" defer></script>\n</body>\n</html>';
 
 export const eyebrow = (text, num) =>
   '<p class="eyebrow">' + (num ? '<span class="eyebrow__n">' + num + "</span>" : "") +
@@ -201,7 +206,7 @@ export function statBand(lang, list) {
 
 export function productCard(lang, p, i, opts = {}) {
   const zh = lang === "zh";
-  const url = href(lang, "products") + "#p-" + p.slug;
+  const url = partHref(lang, p.slug);
   const full = opts.full
     ? `<details class="pcard__more">
         <summary>${zh ? "完整规格" : "Full specification"}<span class="pcard__plus" aria-hidden="true"></span></summary>
@@ -210,7 +215,7 @@ export function productCard(lang, p, i, opts = {}) {
           .join("")}</dl>
       </details>`
     : "";
-  return `<article class="pcard" id="p-${p.slug}" data-cat="${p.cat}" data-reveal data-delay="${i % 4}">
+  return `<article class="pcard" id="p-${p.slug}" data-cat="${p.cat}" data-spot data-reveal data-delay="${i % 4}">
   <a class="pcard__media" href="${url}" tabindex="-1" aria-hidden="true">
     <img src="/assets/img/${p.image}" alt="${esc(pick(p.name, lang))}" width="800" height="800" loading="lazy" decoding="async">
   </a>
@@ -223,6 +228,7 @@ export function productCard(lang, p, i, opts = {}) {
       <div><dt>${zh ? "工艺" : "Process"}</dt><dd>${pick(p.process, lang)}</dd></div>
       <div><dt>${zh ? "公差" : "Tolerance"}</dt><dd>${pick(p.tolerance, lang)}</dd></div>
     </dl>${full}
+    <a class="pcard__link" href="${url}"><span>${zh ? "查看该零件" : "View part"}</span>${arrow()}</a>
   </div>
 </article>`;
 }

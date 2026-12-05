@@ -5,11 +5,11 @@ export const key = "capabilities";
 export const meta = {
   en: {
     title: "Capabilities — CNC turning, milling, stamping, finishing | Xingyoujia",
-    desc: "Six in-house processes on 100+ machines: CNC turning to ±0.01 mm, 38 machining centres, 26 automatic lathes, 12 presses, grinding, anodising, plating and assembly. Materials, finishes and tolerance table."
+    desc: "Eight in-house processes on 100+ machines: CNC turning to ±0.01 mm, 38 machining centres, 26 automatic lathes, 12 presses, sheet metal and laser welding, machined plastics, grinding and assembly. Materials, finishes and tolerance table."
   },
   zh: {
     title: "制造能力 — 数控车削、铣削、冲压与表面处理 | 兴友佳",
-    desc: "100 多台设备、六道自有工序：数控车削可达 ±0.01 mm、38 台加工中心、26 台自动车床、12 台冲床，含磨削、阳极氧化、电镀与装配。附材料、表面处理与公差表。"
+    desc: "100 多台设备、八道自有工序：数控车削可达 ±0.01 mm、38 台加工中心、26 台自动车床、12 台冲床，含钣金激光焊接、工程塑料加工、磨削与装配。附材料、表面处理与公差表。"
   }
 };
 
@@ -22,7 +22,7 @@ function blocks(lang) {
     <div class="shell cap__in">
       <figure class="cap__media" data-reveal>
         <img src="/assets/img/${p.image}" alt="${pick(p.title, lang)}" width="1536" height="1100" loading="lazy" decoding="async">
-        <figcaption>${p.num} / 06</figcaption>
+        <figcaption>${p.num} / 0${processes.length}</figcaption>
       </figure>
       <div class="cap__txt" data-reveal data-delay="1">
         <p class="eyebrow"><span class="eyebrow__n">${p.num}</span><span class="eyebrow__t">${pick(p.title, lang)}</span></p>
@@ -101,11 +101,11 @@ function toleranceTable(lang) {
 export function body(lang) {
   return pageHero(lang, {
     kicker: L(lang, "Capabilities", "制造能力"),
-    title: L(lang, "Six processes.<br>One accountable factory.", "六道工序。<br>一个责任主体。"),
+    title: L(lang, "Eight processes.<br>One accountable factory.", "八道工序。<br>一个责任主体。"),
     lead: L(
       lang,
-      "Turning, milling, automatic lathing, stamping, grinding and finishing — with assembly and metrology to close the loop. Almost nothing is subcontracted, so lead times and blame both stay in one place.",
-      "车削、铣削、自动车床、冲压、磨削与表面处理，加上装配与计量闭环。几乎不外协，交期与责任都留在同一处。"
+      "Turning, milling, automatic lathing, stamping, sheet metal with laser welding, machined plastics, grinding and finishing — with assembly and metrology to close the loop. Almost nothing is subcontracted, so lead times and blame both stay in one place.",
+      "车削、铣削、自动车床、冲压、钣金激光焊接、工程塑料加工、磨削与表面处理，加上装配与计量闭环。几乎不外协，交期与责任都留在同一处。"
     ),
     meta: [
       "48 " + L(lang, "CNC lathes", "数控车床"),

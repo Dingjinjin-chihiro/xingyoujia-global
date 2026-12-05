@@ -95,6 +95,32 @@ property, never `transform`, so hover transforms on images/cards never overwrite
 | Header | backdrop blur + border darkens after 8 px | 0.3 s |
 | Page changes | cross-document View Transitions (Chrome), 8 px shift + fade | 0.16 s out / 0.3 s in |
 | Accordions, filters | native `<details>` / instant `aria-pressed` state | no animation needed |
+| Magnetic buttons | ≤5 px pointer-follow translate on the primary CTA only | pointer events, resets on leave |
+| Card spotlight | 220 px radial wash at the pointer, paper-tinted, no glow colour | 0.4 s opacity |
+| Map | static stitched OSM poster; interactive iframe created on click | iframe loads only after the button |
+| Part pages | reveal per column, numbered five-step route, spec table without fake "data sheet" chrome | shared reveal timings |
 
 Reduced motion: every reveal is forced visible, the marquee stops, parallax and counters jump to their
 final values, and the page is identical to the no-JavaScript render.
+---
+
+## Round two — what changed and why
+
+The second pass answered a concrete request: stronger motion, product detail, plastics and sheet
+metal, a map, and a working enquiry form. The design constraints stayed the same, so each addition
+had to earn its place inside the existing paper-and-vermilion system.
+
+| Addition | Design decision | Why |
+| --- | --- | --- |
+| Part detail pages (/parts/<slug>/) | Same editorial header as a page, not a "product template": eyebrow, H1, five quick facts, then a spec column and a route column | Buyers compare parts by material, tolerance and route; putting those above the photo answers the first question without a scroll |
+| Product card link | A quiet "View part →" rule at the card foot instead of a button on the photo | Keeps the catalogue calm; the whole card is not clickable, so the image stays inspectable |
+| Showcase on the home page | Three large part shots with catalogue numbers 01–03 and a one-line material · tolerance caption | The requested "main products, large" without a carousel; three is enough to establish the range |
+| Factory strip | Four photographs, captions in the mono eyebrow voice, no rounded frames | Real floor photos are the strongest differentiator against trading-company sites; captions make them verifiable |
+| Plastics / sheet metal entries | Real part photos and specs that match the photograph (perforated ABS/PC housing, copper contact pins, laser-welded bracket) | A caption that describes a different part than the photo destroys trust faster than a missing product |
+| Map | A locally stitched OSM poster with the pin, address and coordinates; iframe only on demand; four external map links always visible | No third-party request or cookie on load, no blank grey box, and Chinese visitors still get Amap |
+| Enquiry form | Full RFQ field set (material, process, quantity, target date, tolerance), FormSubmit AJAX, mailto fallback, honeypot, ?part= prefill from part pages | The form is the conversion; a failed network call must never lose the enquiry, and a part page should hand over its part number |
+| Thank-you page | Three numbered expectations (what we read, when we reply, what to attach) | Confirms receipt without pretending an instant quote exists |
+
+Motion added in this round keeps the same rule set: no transform for displacement, no motion under
+prefers-reduced-motion, nothing that moves text while it is being read. The map pin pulse and the
+card spotlight are the only new continuous effects, and both stop under reduced motion.

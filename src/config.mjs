@@ -15,6 +15,20 @@ export const site = {
     en: { path: "", label: "EN", htmlLang: "en", switchLabel: "中文" },
     zh: { path: "zh", label: "中文", htmlLang: "zh-CN", switchLabel: "EN" }
   },
+  // Factory pin. The static map image is drawn from OpenStreetMap tiles (ODbL) and the
+  // live iframe is only injected after a click, so the first paint requests nothing external.
+  map: {
+    lat: 22.7449,
+    lng: 114.1477,
+    zoom: 13,
+    image: "map-dongguan.webp",
+    pin: { x: 62.4, y: 42.4 },
+    embed: "https://www.openstreetmap.org/export/embed.html?bbox=113.98%2C22.63%2C114.32%2C22.86&layer=mapnik&marker=22.7449%2C114.1477",
+    osm: "https://www.openstreetmap.org/?mlat=22.7449&mlon=114.1477#map=14/22.7449/114.1477",
+    google: "https://www.google.com/maps/search/?api=1&query=22.7449,114.1477",
+    amap: "https://uri.amap.com/marker?position=114.1477,22.7449&name=%E5%85%B4%E5%8F%8B%E4%BD%B3",
+    directions: "https://www.google.com/maps/dir/?api=1&destination=22.7449,114.1477"
+  },
   contact: {
     phone: "+86 139 2280 5209",
     phoneHref: "+8613922805209",
@@ -29,6 +43,17 @@ export const site = {
       en: "Mon–Sat, 08:30–18:00 (GMT+8). Production runs 24 hours.",
       zh: "周一至周六 08:30–18:00（北京时间）。生产线 24 小时运行。"
     }
+  }
+};
+
+// FormSubmit relays the enquiry to the factory inbox without a server of our own.
+// The first submission after a change of address triggers an activation email.
+export const form = {
+  endpoint: "https://formsubmit.co/" + site.contact.email,
+  ajax: "https://formsubmit.co/ajax/" + site.contact.email,
+  next: {
+    en: "https://dingjinjin-chihiro.github.io/xingyoujia-global/thank-you/",
+    zh: "https://dingjinjin-chihiro.github.io/xingyoujia-global/zh/thank-you/"
   }
 };
 

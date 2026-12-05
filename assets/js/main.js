@@ -5,6 +5,8 @@
   var root = doc.documentElement;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var motion = root.classList.contains("motion") && !reduce;
+  var isZh = (root.lang || "").indexOf("zh") === 0;
+  var T = function (en, zh) { return isZh ? zh : en; };
 
   /* ---------- header ---------- */
   var head = doc.querySelector("[data-head]");
@@ -146,41 +148,146 @@
     });
   }
 
-  /* ---------- quote form (mailto handoff, nothing stored) ---------- */
-  var form = doc.querySelector("[data-quote-form]");
-  if (form) {
-    form.addEventListener("submit", function (e) {
-      var status = form.querySelector("[data-form-status]");
-      var isZh = (root.lang || "").indexOf("zh") === 0;
-      e.preventDefault();
+  /* ---------- enquiry form: AJAX first, mail client as the fallback ---------- */
+  var quoteForm = doc.querySelector("[data-quote-form]");
+  if (quoteForm) {
+    var statusEl = quoteForm.querySelector("[data-form-status]");
+    var submitBtn = quoteForm.querySelector('[type="submit"]');
+    var honey = quoteForm.querySelector('[name="_honey"]');
+    var endpoint = quoteForm.getAttribute("data-endpoint");
+    var nextUrl = (quoteForm.querySelector('[name="_next"]') || {}).value || "";
+
+    var say = function (msg, ok) {
+      if (!statusEl) return;
+      statusEl.className = "qform__status" + (ok === true ? " is-ok" : ok === false ? " is-err" : "");
+      statusEl.textContent = msg;
+    };
+    var busy = function (on) {
+      if (!submitBtn) return;
+      submitBtn.disabled = on;
+      if (on) submitBtn.setAttribute("aria-busy", "true");
+      else submitBtn.removeAttribute("aria-busy");
+    };
+    var mailtoFallback = function () {
       var val = function (id) {
-        var el = form.querySelector("#" + id);
+        var el = quoteForm.querySelector("#" + id);
         return el && el.value ? el.value.trim() : "";
       };
-      var name = val("q-name");
-      var email = val("q-email");
-      var subject = (isZh ? "询价 / 图纸请求 — " : "Quote request — ") + (val("q-part") || val("q-company") || name);
+      var subject = T("Quote request — ", "询价 / 图纸请求 — ") + (val("q-part") || val("q-company") || val("q-name"));
       var lines = [
-        (isZh ? "姓名" : "Name") + ": " + name,
-        (isZh ? "公司" : "Company") + ": " + val("q-company"),
-        (isZh ? "邮箱" : "Email") + ": " + email,
-        (isZh ? "国家/地区" : "Country") + ": " + val("q-country"),
-        (isZh ? "零件号/图号" : "Part / drawing") + ": " + val("q-part"),
-        (isZh ? "数量" : "Quantity") + ": " + val("q-qty"),
-        (isZh ? "材料/表面/公差" : "Material / finish / tolerance") + ": " + val("q-material"),
+        T("Name", "姓名") + ": " + val("q-name"),
+        T("Company", "公司") + ": " + val("q-company"),
+        T("Email", "邮箱") + ": " + val("q-email"),
+        T("Phone", "电话") + ": " + val("q-phone"),
+        T("Country", "国家/地区") + ": " + val("q-country"),
+        T("Part / drawing", "零件号/图号") + ": " + val("q-part"),
+        T("Material", "材料") + ": " + val("q-material"),
+        T("Process", "工艺") + ": " + val("q-process"),
+        T("Quantity", "数量") + ": " + val("q-qty"),
+        T("Target date", "期望交期") + ": " + val("q-date"),
+        T("Tolerance", "公差/表面") + ": " + val("q-tol"),
         "",
-        (isZh ? "说明" : "Message") + ":",
+        T("Message", "说明") + ":",
         val("q-msg"),
         "",
-        (isZh ? "（图纸请作为附件添加到本邮件）" : "(Please attach the drawing to this email.)")
+        T("(Please attach the drawing to this email.)", "（图纸请作为附件添加到本邮件。）")
       ];
-      var href = "mailto:ceolu@xingyoujia.cn?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
-      if (status) {
-        status.textContent = isZh
-          ? "正在打开邮件客户端…顺便确认一下已附上图纸。"
-          : "Opening your email app… remember to attach the drawing.";
+      window.location.href = "mailto:ceolu@xingyoujia.cn?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(lines.join("\n"));
+    };
+
+    quoteForm.addEventListener("submit", function (e) {
+      if (honey && honey.value) {
+        e.preventDefault();
+        return;
       }
-      window.location.href = href;
+      if (!endpoint || !window.fetch || !window.FormData) return; // native POST to FormSubmit
+      e.preventDefault();
+      if (quoteForm.reportValidity && !quoteForm.reportValidity()) return;
+
+      var payload = {};
+      new FormData(quoteForm).forEach(function (v, k) { payload[k] = v; });
+      payload._url = window.location.href;
+      busy(true);
+      say(T("Sending…", "正在发送…"), null);
+
+      fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload)
+      })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, body: j || {} }; }); })
+        .then(function (res) {
+          var good = res.ok && (res.body.success === true || res.body.success === "true" || res.body.success === undefined);
+          if (!good) throw new Error("rejected");
+          say(T("Sent. Check your inbox for the confirmation — we reply within one working day.", "已发送。请查收确认邮件——我们会在一个工作日内回复。"), true);
+          quoteForm.reset();
+          busy(false);
+          if (nextUrl) window.setTimeout(function () { window.location.href = nextUrl; }, 1400);
+        })
+        .catch(function () {
+          busy(false);
+          say(T("The direct send failed, so we opened your mail app instead. If nothing happens, email ceolu@xingyoujia.cn.", "直接发送失败，已改用邮件客户端。如果没有反应，请直接发到 ceolu@xingyoujia.cn。"), false);
+          mailtoFallback();
+        });
+    });
+  }
+
+  /* ---------- lazy map: nothing third-party is requested before the click ---------- */
+  Array.prototype.forEach.call(doc.querySelectorAll("[data-map]"), function (box) {
+    var btn = box.querySelector("[data-map-load]");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var src = box.getAttribute("data-src");
+      if (!src || box.querySelector(".map__frame")) return;
+      var frame = doc.createElement("iframe");
+      frame.className = "map__frame";
+      frame.src = src;
+      frame.title = box.getAttribute("data-title") || "Map";
+      frame.loading = "lazy";
+      frame.setAttribute("referrerpolicy", "no-referrer-when-downgrade");
+      frame.setAttribute("tabindex", "0");
+      (box.querySelector(".map__canvas") || box).appendChild(frame);
+      box.classList.add("is-live");
+      btn.setAttribute("aria-expanded", "true");
+      frame.focus();
+    });
+  });
+
+  /* ---------- prefill from a part page ---------- */
+  var query = new URLSearchParams(window.location.search);
+  var prePart = query.get("part");
+  if (prePart) {
+    var partField = doc.querySelector("#q-part");
+    if (partField && !partField.value) partField.value = prePart;
+    var msgField = doc.querySelector("#q-msg");
+    if (msgField && !msgField.value) {
+      msgField.value = T("I would like a quote for: ", "我想询价这个零件：") + prePart + "\n";
+    }
+  }
+
+  /* ---------- magnetic buttons + card spotlight (motion only) ---------- */
+  if (motion) {
+    Array.prototype.forEach.call(doc.querySelectorAll("[data-magnet]"), function (el) {
+      if (reduce) return;
+      el.addEventListener("pointermove", function (e) {
+        var r = el.getBoundingClientRect();
+        var x = ((e.clientX - r.left) / r.width - 0.5) * 10;
+        var y = ((e.clientY - r.top) / r.height - 0.5) * 8;
+        el.style.setProperty("--mx", Math.max(-5, Math.min(5, x)).toFixed(2) + "px");
+        el.style.setProperty("--my", Math.max(-4, Math.min(4, y)).toFixed(2) + "px");
+      });
+      el.addEventListener("pointerleave", function () {
+        el.style.setProperty("--mx", "0px");
+        el.style.setProperty("--my", "0px");
+      });
+    });
+    Array.prototype.forEach.call(doc.querySelectorAll("[data-spot]"), function (el) {
+      el.addEventListener("pointermove", function (e) {
+        var r = el.getBoundingClientRect();
+        el.style.setProperty("--sx", (((e.clientX - r.left) / r.width) * 100).toFixed(1) + "%");
+        el.style.setProperty("--sy", (((e.clientY - r.top) / r.height) * 100).toFixed(1) + "%");
+      });
     });
   }
 

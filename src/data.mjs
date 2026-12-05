@@ -513,3 +513,219 @@ export const faqs = [
   { q: p("Do you sign NDAs?", "可以签保密协议吗？"), a: p("Yes. Send your NDA before the drawings, or ask us for our standard mutual NDA.", "可以。可先签贵方 NDA，也可使用我们的标准双向保密协议。") },
   { q: p("How do you ship?", "怎么发货？"), a: p("FOB Shenzhen / Yantian / Shekou by default; CIF and DDP on request. Air freight and consolidated LCL for trial orders, sea freight for volume.", "默认 FOB 深圳 / 盐田 / 蛇口，可按需 CIF、DDP。打样走空运或拼箱，批量走海运。") }
 ];
+
+/* ---------- extended catalogue: sheet metal, laser welding, plastics (added 2026-12) ---------- */
+equipment.push({
+  group: p("Sheet metal & plastics", "钣金与塑料"),
+  items: [
+    { name: p("Fibre laser cutter", "光纤激光切割机"), qty: 1, note: p("3 kW, 3000 × 1500 mm bed", "3 kW，3000 × 1500 mm 台面") },
+    { name: p("CNC press brake", "数控折弯机"), qty: 3, note: p("up to 3 mm sheet", "最厚 3 mm") },
+    { name: p("Laser welding cell", "激光焊接单元"), qty: 1, note: p("stainless, copper, thin gauge", "不锈钢、紫铜、薄板") },
+    { name: p("Plastics machining cell", "工程塑料加工单元"), qty: 1, note: p("POM, PEEK, PC/ABS, PMMA", "POM、PEEK、PC/ABS、亚克力") }
+  ]
+});
+
+processes.push({
+  id: "sheetmetal",
+  num: "07",
+  title: p("Sheet Metal & Laser", "钣金与激光"),
+  sub: p("Laser-cut, formed and welded covers", "激光切割、折弯与焊接的罩壳"),
+  image: "part-welded-bracket.webp",
+  lede: p(
+    "A 3 kW fibre laser, CNC press brakes and laser welding cover the parts that start as flat sheet: brackets, covers, busbars and welded frames. Cut, form, weld and finish run as one route, and flatness is checked on the granite plate before packing.",
+    "3 kW 光纤激光、数控折弯与激光焊接，覆盖从平板开始的零件：支架、罩壳、母排与焊接框架。切割、成型、焊接与表面处理是一条路线，装箱前在花岗岩平台上复核平面度。"
+  ),
+  specs: [
+    { k: p("Tolerance", "公差"), v: p("±0.05 mm", "±0.05 mm") },
+    { k: p("Sheet", "料厚"), v: p("0.3–4.0 mm", "0.3–4.0 mm") },
+    { k: p("Laser", "激光"), v: p("3 kW fibre + weld", "3 kW 光纤 + 焊接") },
+    { k: p("Finish", "表面"), v: p("Powder coat, zinc, passivation", "喷粉、镀锌、钝化") }
+  ],
+  bullets: [
+    p("Nesting software keeps material yield above 80%", "套料软件让材料利用率保持在 80% 以上"),
+    p("Laser welding for seams that must not show heat marks", "不允许有热痕的焊缝用激光焊接"),
+    p("First-off flatness and hole-position report", "首件提供平面度与孔位报告")
+  ]
+});
+processes.push({
+  id: "plastics",
+  num: "08",
+  title: p("Machined Plastics", "工程塑料加工"),
+  sub: p("POM, PEEK, PC/ABS, PA66 parts", "POM、PEEK、PC/ABS、PA66 零件"),
+  image: "part-plastic-housing.webp",
+  lede: p(
+    "Engineering plastics run on the same lathes and machining centres as the metal parts: POM for wear, PEEK for heat, PC/ABS for housings, acrylic for light. Sharp tooling, controlled coolant and stress relief keep bores round and cosmetic faces flat.",
+    "工程塑料在加工金属的同一批车床与加工中心上完成：POM 耐磨、PEEK 耐温、PC/ABS 做外壳、亚克力透光。锋利的刀具、受控冷却与去应力，让孔保持圆、外观面保持平。"
+  ),
+  specs: [
+    { k: p("Tolerance", "公差"), v: p("±0.02 mm", "±0.02 mm") },
+    { k: p("Materials", "材料"), v: p("POM-C, PEEK, PC/ABS, PA66", "POM-C、PEEK、PC/ABS、PA66") },
+    { k: p("Finish", "表面"), v: p("As machined, vapour polish, paint", "机加工面、蒸汽抛光、喷涂") },
+    { k: p("Volume", "批量"), v: p("1 pc to 100k", "1 件至 10 万件") }
+  ],
+  bullets: [
+    p("Stress-relieved blanks for thin walls and close bores", "薄壁与精密孔使用去应力板材"),
+    p("Diamond-cut and vapour-polished cosmetic faces", "钻石切割与蒸汽抛光的外观面"),
+    p("Insert moulding and assembly with a vetted toolroom", "嵌件注塑与装配，模具厂长期合作")
+  ]
+});
+
+CAT_LABEL.sheet = p("Sheet metal & laser", "钣金与激光");
+CAT_LABEL.plastic = p("Plastics", "塑料件");
+
+const extraProducts = [
+  {
+    slug: "copper-busbar",
+    name: p("Copper contact pins", "紫铜触点针"),
+    cat: "turning",
+    image: "part-copper-busbar.webp",
+    blurb: p("C1100 copper pins turned from bar, deburred and tinned — the contact that carries current without heating up the joint.", "C1100 紫铜棒料车削成触点针，去毛刺后镀锡——承载电流时接点不发热。"),
+    material: p("Copper C1100 (99.9%)", "紫铜 C1100（99.9%）"),
+    process: p("CNC turning, deburr, tin plating", "数控车削、去毛刺、镀锡"),
+    tolerance: p("±0.02 mm", "±0.02 mm"),
+    finish: p("Bare or tin-plated 3–5 µm", "裸铜或镀锡 3–5 µm"),
+    lead: p("10–15 days", "10–15 天"),
+    specs: [
+      { k: p("Diameter", "直径"), v: p("Ø 2–8 mm", "Ø 2–8 mm") },
+      { k: p("Length", "长度"), v: p("20–180 mm", "20–180 mm") },
+      { k: p("Tip radius", "端部圆弧"), v: p("R0.3–R1.5", "R0.3–R1.5") },
+      { k: p("Plating", "镀层"), v: p("3–5 µm Sn", "3–5 µm 锡") },
+      { k: p("Conductivity", "导电率"), v: p("≥100% IACS", "≥100% IACS") },
+      { k: p("Lead time", "交期"), v: p("10–15 days", "10–15 天") }
+    ]
+  },
+  {
+    slug: "welded-bracket",
+    name: p("Laser-welded stainless bracket", "激光焊接不锈钢支架"),
+    cat: "sheet",
+    image: "part-welded-bracket.webp",
+    blurb: p("Laser-cut 304 sheet, formed and laser-welded into a bracket with a flat mounting face — distortion held under 0.3 mm per 100 mm.", "304 不锈钢激光切割、折弯并激光焊接成支架，安装面平整，每 100 mm 变形控制在 0.3 mm 以内。"),
+    material: p("Stainless steel 304", "不锈钢 304"),
+    process: p("Laser cutting, forming, laser welding", "激光切割、折弯、激光焊接"),
+    tolerance: p("±0.1 mm", "±0.1 mm"),
+    finish: p("Passivated or powder coated", "钝化或喷粉"),
+    lead: p("12–18 days", "12–18 天"),
+    specs: [
+      { k: p("Sheet", "料厚"), v: p("1.0–3.0 mm", "1.0–3.0 mm") },
+      { k: p("Weld", "焊接"), v: p("Laser, full penetration", "激光焊，全熔透") },
+      { k: p("Distortion", "变形"), v: p("≤0.3 mm / 100 mm", "≤0.3 mm / 100 mm") },
+      { k: p("Hole position", "孔位"), v: p("±0.1 mm", "±0.1 mm") },
+      { k: p("Finish", "表面"), v: p("Passivated", "钝化") },
+      { k: p("Lead time", "交期"), v: p("12–18 days", "12–18 天") }
+    ]
+  },
+  {
+    slug: "plastic-housing",
+    name: p("Perforated appliance housing", "穿孔电器外壳"),
+    cat: "plastic",
+    image: "part-plastic-housing.webp",
+    blurb: p("Thin-wall ABS/PC shells with a laser-cut slot pattern and a clean cut edge — moulded once the volume justifies a tool, machined for the first hundred.", "薄壁 ABS/PC 外壳，激光切出条形孔，切口干净——量够了开模注塑，头一百件可直接加工。"),
+    material: p("ABS/PC, 0.8–1.5 mm wall", "ABS/PC，0.8–1.5 mm 壁厚"),
+    process: p("Injection moulding, laser cutting, assembly", "注塑、激光切割、装配"),
+    tolerance: p("±0.1 mm", "±0.1 mm"),
+    finish: p("Matte, painted or laser etched", "哑光、喷涂或激光蚀刻"),
+    lead: p("15–20 days", "15–20 天"),
+    specs: [
+      { k: p("Diameter", "直径"), v: p("Ø 18–45 mm", "Ø 18–45 mm") },
+      { k: p("Wall", "壁厚"), v: p("0.8–1.5 mm", "0.8–1.5 mm") },
+      { k: p("Slot width", "孔宽"), v: p("1.0–2.0 mm", "1.0–2.0 mm") },
+      { k: p("Material", "材料"), v: p("ABS, PC/ABS, PA66", "ABS、PC/ABS、PA66") },
+      { k: p("Finish", "表面"), v: p("Matte, paint, etch", "哑光、喷涂、蚀刻") },
+      { k: p("Lead time", "交期"), v: p("15–20 days", "15–20 天") }
+    ]
+  },
+  {
+    slug: "pom-knob",
+    name: p("POM adjusting knob", "POM 调节旋钮"),
+    cat: "plastic",
+    image: "part-plastic-knob.webp",
+    blurb: p("A POM-C knob turned and knurled with a press-fit bore and a moulded-in thread — quiet on the shaft, warm to the touch, no anodising to scratch.", "POM-C 车削滚花旋钮，压配孔加预埋螺纹，轴上不打滑、手感温润、没有会被刮花的阳极层。"),
+    material: p("POM-C (Delrin)", "POM-C（赛钢）"),
+    process: p("CNC turning, knurling, tapping", "数控车削、滚花、攻牙"),
+    tolerance: p("±0.02 mm", "±0.02 mm"),
+    finish: p("As machined, black", "本色或黑色"),
+    lead: p("10–15 days", "10–15 天"),
+    specs: [
+      { k: p("Diameter", "直径"), v: p("Ø 8–60 mm", "Ø 8–60 mm") },
+      { k: p("Bore", "孔径"), v: p("Ø 4–12 mm H7", "Ø 4–12 mm H7") },
+      { k: p("Knurl", "滚花"), v: p("Straight, diamond", "直纹、菱形") },
+      { k: p("Material", "材料"), v: p("POM-C, PEEK on request", "POM-C，可换 PEEK") },
+      { k: p("Colour", "颜色"), v: p("Black, natural, custom", "黑色、本色、定制") },
+      { k: p("Lead time", "交期"), v: p("10–15 days", "10–15 天") }
+    ]
+  },
+  {
+    slug: "overmoulded-assembly",
+    name: p("Over-moulded grip assembly", "包胶握把组件"),
+    cat: "plastic",
+    image: "part-moulded-assembly.webp",
+    blurb: p("A PA66-GF30 core with a TPE over-mould for grip: tooling built with a vetted mould shop, assembly, inspection and packing in our own plant.", "PA66-GF30 骨架外包 TPE 软胶：模具由长期合作模厂制作，装配、检验与包装在自有厂内完成。"),
+    material: p("PA66-GF30 + TPE", "PA66-GF30 + TPE"),
+    process: p("Insert moulding, assembly, inspection", "嵌件注塑、装配、检验"),
+    tolerance: p("±0.1 mm", "±0.1 mm"),
+    finish: p("Matte TPE, laser mark", "哑光 TPE、激光打标"),
+    lead: p("20–30 days", "20–30 天"),
+    specs: [
+      { k: p("Tooling", "模具"), v: p("Partner toolroom, 18–25 days", "合作模厂，18–25 天") },
+      { k: p("Material", "材料"), v: p("PA66-GF30 + TPE", "PA66-GF30 + TPE") },
+      { k: p("Volume", "批量"), v: p("2,000 pcs+", "2,000 件起") },
+      { k: p("Assembly", "装配"), v: p("In-house, with test", "厂内装配并测试") },
+      { k: p("Finish", "表面"), v: p("Matte, soft touch", "哑光、软触感") },
+      { k: p("Lead time", "交期"), v: p("20–30 days", "20–30 天") }
+    ]
+  }
+];
+for (const item of extraProducts) {
+  item.catName = CAT_LABEL[item.cat];
+  products.push(item);
+}
+productCats.push({ id: "sheet", label: CAT_LABEL.sheet });
+productCats.push({ id: "plastic", label: CAT_LABEL.plastic });
+
+/* ---------- capacity, qualifications, team, map ---------- */
+export const capacity = [
+  { process: p("CNC turning", "数控车削"), units: "48 lathes", monthly: "300,000 pcs" },
+  { process: p("CNC milling", "数控铣削"), units: "38 centres", monthly: "150,000 pcs" },
+  { process: p("Automatic lathing", "自动车床"), units: "26 lathes", monthly: "1,200,000 pcs" },
+  { process: p("High-speed precision lathing", "高速精密车床"), units: "20 lathes", monthly: "500,000 pcs" },
+  { process: p("Stamping", "冲压"), units: "12 presses", monthly: "800,000 pcs" },
+  { process: p("Sheet metal & laser", "钣金与激光"), units: "3 kW fibre + brakes", monthly: "40,000 pcs" },
+  { process: p("Plastics", "工程塑料"), units: "shared with turning/milling", monthly: "60,000 pcs" },
+  { process: p("Grinding", "磨削"), units: "2 precision grinders", monthly: "60,000 pcs" },
+  { process: p("Drilling & tapping", "钻孔攻牙"), units: "40 machines", monthly: "in-line" },
+  { process: p("Inspection", "检测"), units: "1 laboratory", monthly: "full inspection" }
+];
+
+export const qualifications = [
+  { code: "ISO 9001:2015", name: p("Quality management system", "质量管理体系"), note: p("Certified since 2015. Scope: design and manufacture of precision hardware parts.", "2015 年起认证。范围：精密五金零件的设计与制造。") },
+  { code: "RoHS", name: p("Restricted substances", "有害物质限制"), note: p("Declarations by shipment; plating and anodising suppliers audited annually.", "按批次出具声明；电镀与阳极供应商每年审核。") },
+  { code: "REACH", name: p("EU chemical compliance", "欧盟化学品合规"), note: p("SVHC statements on request for EU-bound orders.", "发往欧盟的订单可按需提供 SVHC 声明。") },
+  { code: "SGS / mill certs", name: p("Material verification", "材质验证"), note: p("Mill certificates per lot, alloy grade checked with an in-house analyser.", "每批附材质证明，厂内分析仪复核合金牌号。") },
+  { code: "CO / Form A / Form E", name: p("Origin documents", "原产地文件"), note: p("Issued through the local chamber for preferential-tariff markets.", "通过当地贸促会签发，适用于优惠关税市场。") },
+  { code: "Import / export licence", name: p("Direct export rights", "自营进出口权"), note: p("Direct export since 2003; FOB Shenzhen, Yantian and Shekou.", "2003 年起自营出口；FOB 深圳、盐田、蛇口。") }
+];
+
+export const team = [
+  { img: "gallery-2.webp", cap: p("The floor team on a company day out, 2016", "车间团队参加公司活动，2016"), text: p("Machinists, setters and inspectors — most have been here more than eight years.", "机床操作、调机与检验人员，多数在厂超过八年。") },
+  { img: "gallery-8.webp", cap: p("Twenty-six years of the same company sports day", "连续二十六年的公司运动会"), text: p("The second generation runs the floor and the office, but the shift leaders are the ones who train new hires.", "二代接手车间与业务，但带新人的仍是各班组长。") },
+  { img: "gallery-5.webp", cap: p("Monthly birthday table in the packing area", "包装区的月度生日会"), text: p("A small factory habit: cake once a month, and a reason to know each other's names.", "小厂的习惯：每月一次蛋糕，也是一个记住彼此名字的理由。") }
+];
+
+export const credentials = [
+  { k: "1999", v: p("Founded in Fenggang, Dongguan", "创立于东莞凤岗") },
+  { k: "2003", v: p("Direct export licence", "自营进出口权") },
+  { k: "2015", v: p("ISO 9001:2015 + in-house lab", "ISO 9001:2015 + 自有实验室") },
+  { k: "26", v: p("Countries shipped to", "出口国家 / 地区") }
+];
+
+export const mapSpot = {
+  lat: 22.7449,
+  lng: 114.1477,
+  zoom: 13,
+  embed: "https://www.openstreetmap.org/export/embed.html?bbox=113.98%2C22.63%2C114.32%2C22.86&layer=mapnik&marker=22.7449%2C114.1477",
+  google: "https://www.google.com/maps/search/?api=1&query=22.7449,114.1477",
+  amap: "https://uri.amap.com/marker?position=114.1477,22.7449&name=%E5%85%B4%E5%8F%8B%E4%BD%B3",
+  image: "map-dongguan.webp",
+  pin: { x: 62.4, y: 42.4 }
+};
+

@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>联系我们 — 兴友佳报价咨询 | 中国东莞</title>
 <meta name="description" content="发图纸与数量，一个工作日内报价。邮箱 ceolu@xingyoujia.cn，电话/WhatsApp +86 139 2280 5209，或使用询价表单。广东省东莞市凤岗镇。">
+
 <link rel="canonical" href="https://www.xingyoujia.com/zh/contact/">
 <link rel="alternate" hreflang="en" href="https://www.xingyoujia.com/contact/">
 <link rel="alternate" hreflang="zh-CN" href="https://www.xingyoujia.com/zh/contact/">
@@ -23,7 +24,7 @@
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/main.css?v=1">
+<link rel="stylesheet" href="../../assets/css/main.css?v=2">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -56,6 +57,11 @@
       "addressLocality": "东莞市",
       "addressRegion": "广东省",
       "addressCountry": "CN"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 22.7449,
+      "longitude": 114.1477
     }
   }
 }</script>
@@ -74,7 +80,7 @@
       <ul><li><a href="../../zh/capabilities/">制造能力</a></li><li><a href="../../zh/products/">产品</a></li><li><a href="../../zh/industries/">行业</a></li><li><a href="../../zh/quality/">质量</a></li><li><a href="../../zh/about/">关于</a></li><li><a href="../../zh/contact/" aria-current="page">联系</a></li></ul>
       <div class="nav__extra">
         <a class="lang" href="../../contact/" hreflang="en">EN</a>
-        <a class="btn btn--solid" href="../../zh/contact/#quote"><span>获取报价</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        <a class="btn btn--solid" href="../../zh/contact/#quote" data-magnet><span>获取报价</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
       </div>
     </nav>
     <div class="head__act">
@@ -102,30 +108,35 @@
     <div class="contact__form" data-reveal>
       <p class="eyebrow"><span class="eyebrow__n">01</span><span class="eyebrow__t">询价</span></p>
       <h2>说说这个零件。</h2>
-      <form class="qform" id="quote" action="mailto:ceolu@xingyoujia.cn" method="post" enctype="text/plain" data-quote-form>
+      <form class="qform" id="quote" action="https://formsubmit.co/ceolu@xingyoujia.cn" method="POST" data-quote-form data-endpoint="https://formsubmit.co/ajax/ceolu@xingyoujia.cn" novalidate>
+  <input type="hidden" name="_subject" value="New enquiry — xingyoujia.com">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_next" value="https://dingjinjin-chihiro.github.io/xingyoujia-global/zh/thank-you/">
+  <p class="qform__honey"><label for="q-honey">请留空</label>
+    <input id="q-honey" name="_honey" type="text" tabindex="-1" autocomplete="off"></p>
   <div class="qform__grid">
-    <p class="field"><label for="q-name">姓名 <span aria-hidden="true">*</span></label>
-      <input id="q-name" name="name" required autocomplete="name"></p>
-    <p class="field"><label for="q-company">公司</label>
-      <input id="q-company" name="company" autocomplete="organization"></p>
-    <p class="field"><label for="q-email">邮箱 <span aria-hidden="true">*</span></label>
-      <input id="q-email" name="email" type="email" required autocomplete="email" spellcheck="false"></p>
-    <p class="field"><label for="q-country">国家 / 地区</label>
-      <input id="q-country" name="country" autocomplete="country-name"></p>
-    <p class="field"><label for="q-part">零件号 / 图号</label>
-      <input id="q-part" name="part"></p>
-    <p class="field"><label for="q-qty">数量</label>
-      <input id="q-qty" name="qty" inputmode="numeric"></p>
-    <p class="field field--full"><label for="q-material">材料、表面处理、目标公差</label>
-      <input id="q-material" name="material"></p>
-    <p class="field field--full"><label for="q-msg">你在做什么产品？ <span aria-hidden="true">*</span></label>
-      <textarea id="q-msg" name="message" rows="5" required></textarea></p>
+    <p class="field"><label for="q-name">姓名 <span aria-hidden="true">*</span></label><input id="q-name" name="q-name" required autocomplete="name"></p>
+    <p class="field"><label for="q-company">公司</label><input id="q-company" name="q-company" autocomplete="organization"></p>
+    <p class="field"><label for="q-email">邮箱 <span aria-hidden="true">*</span></label><input id="q-email" name="q-email" type="email" required autocomplete="email" spellcheck="false"></p>
+    <p class="field"><label for="q-phone">电话 / WhatsApp</label><input id="q-phone" name="q-phone" type="tel" autocomplete="tel"></p>
+    <p class="field"><label for="q-country">国家 / 地区</label><input id="q-country" name="q-country" autocomplete="country-name"></p>
+    <p class="field"><label for="q-part">零件号 / 图号</label><input id="q-part" name="q-part"></p>
+    <p class="field"><label for="q-material">材料</label><select id="q-material" name="q-material"><option value="">选择材料</option><option value="铝 6061 / 7075">铝 6061 / 7075</option><option value="不锈钢 303 / 304 / 316">不锈钢 303 / 304 / 316</option><option value="黄铜、紫铜、青铜">黄铜、紫铜、青铜</option><option value="钢 / 合金钢">钢 / 合金钢</option><option value="POM、PEEK、PC/ABS">POM、PEEK、PC/ABS</option><option value="不确定，请建议">不确定，请建议</option></select></p>
+    <p class="field"><label for="q-process">工艺</label><select id="q-process" name="q-process"><option value="">选择工艺</option><option value="数控车削">数控车削</option><option value="数控铣削">数控铣削</option><option value="钣金与激光">钣金与激光</option><option value="冲压">冲压</option><option value="工程塑料加工">工程塑料加工</option><option value="不确定，请建议">不确定，请建议</option></select></p>
+    <p class="field"><label for="q-qty">年用量或单次数量</label><input id="q-qty" name="q-qty" inputmode="numeric"></p>
+    <p class="field"><label for="q-date">目标日期（可选）</label><input id="q-date" name="q-date" type="date"></p>
+    <p class="field field--full"><label for="q-tol">表面处理、颜色、目标公差</label><input id="q-tol" name="q-tol"></p>
+    <p class="field field--full"><label for="q-msg">你在做什么产品？ <span aria-hidden="true">*</span></label><textarea id="q-msg" name="q-msg" rows="5" required></textarea></p>
   </div>
   <div class="qform__foot">
     <button class="btn btn--solid" type="submit"><span>发送询价</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-    <p class="qform__hint" id="qform-hint">按钮会打开你的邮件客户端并填入这些信息，图纸在那里作为附件发送。不需要账号，不上传文件，本站不保存任何内容。</p>
+    <p class="qform__hint">直接发到我们的邮箱——不需要账号，不上传文件，本站不保存任何内容。收到确认邮件后直接回复并附上图纸即可。</p>
   </div>
   <p class="qform__status" data-form-status role="status" aria-live="polite"></p>
+  <p class="qform__alt">表单不好用？
+    <a href="mailto:ceolu@xingyoujia.cn?subject=%E8%AF%A2%E4%BB%B7">直接发邮件</a> ·
+    <a href="https://wa.me/8613922805209" rel="noopener">WhatsApp</a></p>
 </form>
     </div>
     <aside class="cside">
@@ -143,12 +154,41 @@
     <p class="ccard__k">工厂地址</p>
     <p class="ccard__v ccard__v--sm">广东省东莞市凤岗镇油甘埔龙南工业区龙南路 5 号</p>
     <p class="ccard__n">欢迎来访——距深圳机场约 40 分钟。</p>
+    <a class="ccard__n ccard__link" href="#map">在地图上看看 →</a>
   </div>
   <div class="ccard">
     <p class="ccard__k">工作时间</p>
     <p class="ccard__v ccard__v--sm">周一至周六 08:30–18:00（北京时间）。生产线 24 小时运行。</p>
   </div>
 </aside>
+  </div>
+</section><section class="map" id="map">
+  <div class="shell">
+    <div class="sec-head" data-reveal>
+  <div class="sec-head__top"><p class="eyebrow"><span class="eyebrow__n">03</span><span class="eyebrow__t">找到我们</span></p></div>
+  <div class="sec-head__row">
+    <h2>是工厂，不是贸易办公室。</h2>
+    <p class="lead">凤岗在深圳与东莞之间，距宝安机场约 40 分钟，到香港一小时。来访可以直接看到做自己零件的设备。</p>
+  </div>
+</div>
+    <div class="map__box" data-map data-src="https://www.openstreetmap.org/export/embed.html?bbox=113.98%2C22.63%2C114.32%2C22.86&layer=mapnik&marker=22.7449%2C114.1477" data-title="凤岗地图，标注兴友佳工厂位置">
+      <div class="map__canvas">
+        <img class="map__img" src="../../assets/img/map-dongguan.webp" alt="东莞凤岗一带地图，已标出工厂位置" width="1024" height="768" loading="lazy" decoding="async">
+        <span class="map__pin" aria-hidden="true"></span>
+      </div>
+      <div class="map__panel">
+        <p class="map__k">地址</p>
+        <p class="map__addr">广东省东莞市凤岗镇油甘埔龙南工业区龙南路 5 号</p>
+        <p class="map__coord">22.7449° N, 114.1477° E</p>
+        <button class="btn btn--solid map__btn" type="button" data-map-load aria-expanded="false">
+          <span>打开交互地图</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </button>
+        <p class="map__hint">点击之前地图只是一张图，不会向 OpenStreetMap 发出任何请求。</p>
+      </div>
+    </div>
+    <ul class="map__links">
+      <li><a href="https://www.google.com/maps/search/?api=1&query=22.7449,114.1477" rel="noopener">Google Maps</a></li><li><a href="https://www.openstreetmap.org/?mlat=22.7449&mlon=114.1477#map=14/22.7449/114.1477" rel="noopener">OpenStreetMap</a></li><li><a href="https://uri.amap.com/marker?position=114.1477,22.7449&name=%E5%85%B4%E5%8F%8B%E4%BD%B3" rel="noopener">Amap</a></li><li><a href="https://www.google.com/maps/dir/?api=1&destination=22.7449,114.1477" rel="noopener">从深圳机场导航</a></li>
+    </ul>
   </div>
 </section><section class="checklist">
   <div class="shell checklist__in">
@@ -202,6 +242,6 @@
     </div>
   </div>
   <div class="foot__mark" aria-hidden="true"></div>
-</footer><script src="../../assets/js/main.js?v=1" defer></script>
+</footer><script src="../../assets/js/main.js?v=2" defer></script>
 </body>
 </html>

@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact — request a quote from Xingyoujia | Dongguan, China</title>
 <meta name="description" content="Send a drawing and a quantity for a quote within one working day. Email ceolu@xingyoujia.cn, call or WhatsApp +86 139 2280 5209, or use the enquiry form. Fenggang, Dongguan, Guangdong.">
+
 <link rel="canonical" href="https://www.xingyoujia.com/contact/">
 <link rel="alternate" hreflang="en" href="https://www.xingyoujia.com/contact/">
 <link rel="alternate" hreflang="zh-CN" href="https://www.xingyoujia.com/zh/contact/">
@@ -23,7 +24,7 @@
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/main.css?v=1">
+<link rel="stylesheet" href="../assets/css/main.css?v=2">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -56,6 +57,11 @@
       "addressLocality": "Dongguan",
       "addressRegion": "Guangdong",
       "addressCountry": "CN"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 22.7449,
+      "longitude": 114.1477
     }
   }
 }</script>
@@ -74,7 +80,7 @@
       <ul><li><a href="../capabilities/">Capabilities</a></li><li><a href="../products/">Products</a></li><li><a href="../industries/">Industries</a></li><li><a href="../quality/">Quality</a></li><li><a href="../about/">About</a></li><li><a href="../contact/" aria-current="page">Contact</a></li></ul>
       <div class="nav__extra">
         <a class="lang" href="../zh/contact/" hreflang="zh-CN">中文</a>
-        <a class="btn btn--solid" href="../contact/#quote"><span>Get a quote</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        <a class="btn btn--solid" href="../contact/#quote" data-magnet><span>Get a quote</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
       </div>
     </nav>
     <div class="head__act">
@@ -102,30 +108,35 @@
     <div class="contact__form" data-reveal>
       <p class="eyebrow"><span class="eyebrow__n">01</span><span class="eyebrow__t">Enquiry</span></p>
       <h2>Tell us the part.</h2>
-      <form class="qform" id="quote" action="mailto:ceolu@xingyoujia.cn" method="post" enctype="text/plain" data-quote-form>
+      <form class="qform" id="quote" action="https://formsubmit.co/ceolu@xingyoujia.cn" method="POST" data-quote-form data-endpoint="https://formsubmit.co/ajax/ceolu@xingyoujia.cn" novalidate>
+  <input type="hidden" name="_subject" value="New enquiry — xingyoujia.com">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_next" value="https://dingjinjin-chihiro.github.io/xingyoujia-global/thank-you/">
+  <p class="qform__honey"><label for="q-honey">Leave this field empty</label>
+    <input id="q-honey" name="_honey" type="text" tabindex="-1" autocomplete="off"></p>
   <div class="qform__grid">
-    <p class="field"><label for="q-name">Name <span aria-hidden="true">*</span></label>
-      <input id="q-name" name="name" required autocomplete="name"></p>
-    <p class="field"><label for="q-company">Company</label>
-      <input id="q-company" name="company" autocomplete="organization"></p>
-    <p class="field"><label for="q-email">Email <span aria-hidden="true">*</span></label>
-      <input id="q-email" name="email" type="email" required autocomplete="email" spellcheck="false"></p>
-    <p class="field"><label for="q-country">Country</label>
-      <input id="q-country" name="country" autocomplete="country-name"></p>
-    <p class="field"><label for="q-part">Part or drawing no.</label>
-      <input id="q-part" name="part"></p>
-    <p class="field"><label for="q-qty">Quantity</label>
-      <input id="q-qty" name="qty" inputmode="numeric"></p>
-    <p class="field field--full"><label for="q-material">Material, finish, target tolerance</label>
-      <input id="q-material" name="material"></p>
-    <p class="field field--full"><label for="q-msg">What are you making? <span aria-hidden="true">*</span></label>
-      <textarea id="q-msg" name="message" rows="5" required></textarea></p>
+    <p class="field"><label for="q-name">Name <span aria-hidden="true">*</span></label><input id="q-name" name="q-name" required autocomplete="name"></p>
+    <p class="field"><label for="q-company">Company</label><input id="q-company" name="q-company" autocomplete="organization"></p>
+    <p class="field"><label for="q-email">Email <span aria-hidden="true">*</span></label><input id="q-email" name="q-email" type="email" required autocomplete="email" spellcheck="false"></p>
+    <p class="field"><label for="q-phone">Phone / WhatsApp</label><input id="q-phone" name="q-phone" type="tel" autocomplete="tel"></p>
+    <p class="field"><label for="q-country">Country</label><input id="q-country" name="q-country" autocomplete="country-name"></p>
+    <p class="field"><label for="q-part">Part or drawing no.</label><input id="q-part" name="q-part"></p>
+    <p class="field"><label for="q-material">Material</label><select id="q-material" name="q-material"><option value="">Choose a material</option><option value="Aluminium 6061 / 7075">Aluminium 6061 / 7075</option><option value="Stainless 303 / 304 / 316">Stainless 303 / 304 / 316</option><option value="Brass, copper, bronze">Brass, copper, bronze</option><option value="Steel / alloy steel">Steel / alloy steel</option><option value="POM, PEEK, PC/ABS">POM, PEEK, PC/ABS</option><option value="Not sure — advise me">Not sure — advise me</option></select></p>
+    <p class="field"><label for="q-process">Process</label><select id="q-process" name="q-process"><option value="">Choose a process</option><option value="CNC turning">CNC turning</option><option value="CNC milling">CNC milling</option><option value="Sheet metal & laser">Sheet metal & laser</option><option value="Stamping">Stamping</option><option value="Machined plastics">Machined plastics</option><option value="Not sure — advise me">Not sure — advise me</option></select></p>
+    <p class="field"><label for="q-qty">Annual or order quantity</label><input id="q-qty" name="q-qty" inputmode="numeric"></p>
+    <p class="field"><label for="q-date">Target date (optional)</label><input id="q-date" name="q-date" type="date"></p>
+    <p class="field field--full"><label for="q-tol">Finish, colour, target tolerance</label><input id="q-tol" name="q-tol"></p>
+    <p class="field field--full"><label for="q-msg">What are you making? <span aria-hidden="true">*</span></label><textarea id="q-msg" name="q-msg" rows="5" required></textarea></p>
   </div>
   <div class="qform__foot">
     <button class="btn btn--solid" type="submit"><span>Send enquiry</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-    <p class="qform__hint" id="qform-hint">The button opens your email app with these details filled in — attach the drawing there. No account, no upload, nothing stored on this site.</p>
+    <p class="qform__hint">Goes straight to our mailbox — no account, no file upload, nothing stored on this site. Reply to the confirmation email with the drawing attached.</p>
   </div>
   <p class="qform__status" data-form-status role="status" aria-live="polite"></p>
+  <p class="qform__alt">Form not working?
+    <a href="mailto:ceolu@xingyoujia.cn?subject=Quote%20request">Email us directly</a> ·
+    <a href="https://wa.me/8613922805209" rel="noopener">WhatsApp</a></p>
 </form>
     </div>
     <aside class="cside">
@@ -143,12 +154,41 @@
     <p class="ccard__k">Factory</p>
     <p class="ccard__v ccard__v--sm">No. 5 Longnan Road, Longnan Industrial Park, Youganpu, Fenggang Town, Dongguan, Guangdong, China</p>
     <p class="ccard__n">Visits welcome — 40 min from Shenzhen airport.</p>
+    <a class="ccard__n ccard__link" href="#map">See it on the map →</a>
   </div>
   <div class="ccard">
     <p class="ccard__k">Hours</p>
     <p class="ccard__v ccard__v--sm">Mon–Sat, 08:30–18:00 (GMT+8). Production runs 24 hours.</p>
   </div>
 </aside>
+  </div>
+</section><section class="map" id="map">
+  <div class="shell">
+    <div class="sec-head" data-reveal>
+  <div class="sec-head__top"><p class="eyebrow"><span class="eyebrow__n">03</span><span class="eyebrow__t">Find us</span></p></div>
+  <div class="sec-head__row">
+    <h2>A factory, not a trading office.</h2>
+    <p class="lead">Fenggang sits between Shenzhen and Dongguan, about 40 minutes from Bao'an airport and an hour from Hong Kong. Visitors see the machines that make their parts.</p>
+  </div>
+</div>
+    <div class="map__box" data-map data-src="https://www.openstreetmap.org/export/embed.html?bbox=113.98%2C22.63%2C114.32%2C22.86&layer=mapnik&marker=22.7449%2C114.1477" data-title="Map of Fenggang, Dongguan with the Xingyoujia factory marked">
+      <div class="map__canvas">
+        <img class="map__img" src="../assets/img/map-dongguan.webp" alt="Map of the Fenggang area of Dongguan with the factory plotted" width="1024" height="768" loading="lazy" decoding="async">
+        <span class="map__pin" aria-hidden="true"></span>
+      </div>
+      <div class="map__panel">
+        <p class="map__k">Address</p>
+        <p class="map__addr">No. 5 Longnan Road, Longnan Industrial Park, Youganpu, Fenggang Town, Dongguan, Guangdong, China</p>
+        <p class="map__coord">22.7449° N, 114.1477° E</p>
+        <button class="btn btn--solid map__btn" type="button" data-map-load aria-expanded="false">
+          <span>Open interactive map</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </button>
+        <p class="map__hint">The map is a picture until you click. Nothing is requested from OpenStreetMap before that.</p>
+      </div>
+    </div>
+    <ul class="map__links">
+      <li><a href="https://www.google.com/maps/search/?api=1&query=22.7449,114.1477" rel="noopener">Google Maps</a></li><li><a href="https://www.openstreetmap.org/?mlat=22.7449&mlon=114.1477#map=14/22.7449/114.1477" rel="noopener">OpenStreetMap</a></li><li><a href="https://uri.amap.com/marker?position=114.1477,22.7449&name=%E5%85%B4%E5%8F%8B%E4%BD%B3" rel="noopener">高德地图</a></li><li><a href="https://www.google.com/maps/dir/?api=1&destination=22.7449,114.1477" rel="noopener">Directions from Shenzhen airport</a></li>
+    </ul>
   </div>
 </section><section class="checklist">
   <div class="shell checklist__in">
@@ -202,6 +242,6 @@
     </div>
   </div>
   <div class="foot__mark" aria-hidden="true"></div>
-</footer><script src="../assets/js/main.js?v=1" defer></script>
+</footer><script src="../assets/js/main.js?v=2" defer></script>
 </body>
 </html>
