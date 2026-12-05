@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.xingyoujia.com/sitemap.xml
+Sitemap: https://www.fengjing-tech.com/sitemap.xml

@@ -4,11 +4,11 @@ import { pick, href, pageHero, quoteBand, arrow } from "../ui.mjs";
 export const key = "industries";
 export const meta = {
   en: {
-    title: "Industries — automotive, medical, automation, robotics | Xingyoujia",
+    title: "Industries — automotive, medical, automation, robotics | Fengjing Tech",
     desc: "Precision hardware for automotive, medical devices, industrial automation, robotics, aerospace and home appliances: tolerances, finishing and documentation matched to each industry's audit."
   },
   zh: {
-    title: "服务行业 — 汽车、医疗、自动化、机器人 | 兴友佳",
+    title: "服务行业 — 汽车、医疗、自动化、机器人 | 峰景科技",
     desc: "为汽车、医疗器械、工业自动化、机器人、航空航天与家用电器提供精密五金件：公差、表面处理与文件体系按各行业的审核要求匹配。"
   }
 };
@@ -63,8 +63,8 @@ export function jsonld(lang) {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: L(lang, "Home", "首页"), item: "https://www.xingyoujia.com" + href(lang) },
-        { "@type": "ListItem", position: 2, name: L(lang, "Industries", "行业"), item: "https://www.xingyoujia.com" + href(lang, "industries") }
+        { "@type": "ListItem", position: 1, name: L(lang, "Home", "首页"), item: "https://www.fengjing-tech.com" + href(lang) },
+        { "@type": "ListItem", position: 2, name: L(lang, "Industries", "行业"), item: "https://www.fengjing-tech.com" + href(lang, "industries") }
       ]
     }
   ];

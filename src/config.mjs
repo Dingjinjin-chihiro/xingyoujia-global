@@ -1,15 +1,14 @@
 // Site-wide constants. Edit here, then run `node build.mjs`.
 export const site = {
-  word: "XINGYOUJIA",
-  name: { en: "Xingyoujia", zh: "兴友佳" },
-  descriptor: { en: "Precision Hardware", zh: "精密五金" },
+  word: "FENGJING TECH",
+  name: { en: "Fengjing Tech", zh: "峰景科技" },
+  descriptor: { en: "Precision Hardware", zh: "峰景科技 · 精密五金" },
   legal: {
     en: "Dongguan Xingyoujia Hardware Technology Co., Ltd.",
     zh: "东莞市兴友佳五金科技有限公司"
   },
-  // Public URL used in sharing tags while the custom domain is not live yet.
-  ogImage: "https://dingjinjin-chihiro.github.io/xingyoujia-global/assets/img/factory-hero.webp",
-  url: "https://www.xingyoujia.com",
+  ogImage: "https://www.fengjing-tech.com/assets/img/factory-hero.webp",
+  url: "https://www.fengjing-tech.com",
   founded: 1999,
   languages: {
     en: { path: "", label: "EN", htmlLang: "en", switchLabel: "中文" },
@@ -26,7 +25,7 @@ export const site = {
     embed: "https://www.openstreetmap.org/export/embed.html?bbox=113.98%2C22.63%2C114.32%2C22.86&layer=mapnik&marker=22.7449%2C114.1477",
     osm: "https://www.openstreetmap.org/?mlat=22.7449&mlon=114.1477#map=14/22.7449/114.1477",
     google: "https://www.google.com/maps/search/?api=1&query=22.7449,114.1477",
-    amap: "https://uri.amap.com/marker?position=114.1477,22.7449&name=%E5%85%B4%E5%8F%8B%E4%BD%B3",
+    amap: "https://uri.amap.com/marker?position=114.1477,22.7449&name=%E5%B3%B0%E6%99%AF%E7%A7%91%E6%8A%80",
     directions: "https://www.google.com/maps/dir/?api=1&destination=22.7449,114.1477"
   },
   contact: {
@@ -52,8 +51,8 @@ export const form = {
   endpoint: "https://formsubmit.co/" + site.contact.email,
   ajax: "https://formsubmit.co/ajax/" + site.contact.email,
   next: {
-    en: "https://dingjinjin-chihiro.github.io/xingyoujia-global/thank-you/",
-    zh: "https://dingjinjin-chihiro.github.io/xingyoujia-global/zh/thank-you/"
+    en: site.url + "/thank-you/",
+    zh: site.url + "/zh/thank-you/"
   }
 };
 

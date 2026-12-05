@@ -5,12 +5,12 @@ import { pick, href, pageHero, quoteBand, statBand, timeline, arrow, eyebrow, se
 export const key = "about";
 export const meta = {
   en: {
-    title: "About — a family hardware factory in Dongguan since 1999 | Xingyoujia",
-    desc: "From a handful of lathes in 1999 to 100+ machines in 4,500 m²: how Xingyoujia grew, who runs it now, and the three habits behind repeatable parts."
+    title: "About — a family hardware factory in Dongguan since 1999 | Fengjing Tech",
+    desc: "From a handful of lathes in 1999 to 100+ machines in 4,500 m²: how Fengjing Tech grew, who runs it now, and the three habits behind repeatable parts."
   },
   zh: {
-    title: "关于我们 — 1999 年起的东莞家族五金厂 | 兴友佳",
-    desc: "从 1999 年的几台车床，到 4,500 m²、100 多台设备：兴友佳如何长成，现在由谁经营，以及让零件稳定一致的三条习惯。"
+    title: "关于我们 — 1999 年起的东莞家族五金厂 | 峰景科技",
+    desc: "从 1999 年的几台车床，到 4,500 m²、100 多台设备：峰景科技如何长成，现在由谁经营，以及让零件稳定一致的三条习惯。"
   }
 };
 
@@ -112,8 +112,8 @@ export function body(lang) {
     title: L(lang, "A workshop that refused<br>to stay small.", "一间不肯停在原地的<br>车间。"),
     lead: L(
       lang,
-      "Xingyoujia started in 1999 with a few lathes and one customer. Twenty-six years later the machines are different, the address is bigger, and the second generation is answering the emails.",
-      "兴友佳 1999 年起步，几台车床、一个客户。二十六年过去，设备换了几代，厂区大了，回邮件的人换成了第二代。"
+      "The factory started in 1999 with a few lathes and one customer. Twenty-six years later the machines are different, the address is bigger, and the second generation is answering the emails.",
+      "工厂 1999 年起步，几台车床、一个客户。二十六年过去，设备换了几代，厂区大了，回邮件的人换成了第二代。"
     ),
     meta: [L(lang, "Founded 1999", "创立于 1999"), L(lang, "Fenggang, Dongguan", "东莞凤岗"), L(lang, "100+ colleagues", "100 多位同事")]
   }) +
@@ -145,7 +145,7 @@ export function body(lang) {
       </ul>
     </div>
     <figure class="story__fig" data-reveal data-delay="1">
-      <img src="/assets/img/lathe-workshop.webp" alt="${L(lang, "CNC lathes in a row at the Xingyoujia workshop", "兴友佳车间里成排的数控车床")}" width="1536" height="1100" loading="lazy" decoding="async">
+      <img src="/assets/img/lathe-workshop.webp" alt="${L(lang, "CNC lathes in a row at the Fengjing Tech workshop", "峰景科技车间里成排的数控车床")}" width="1536" height="1100" loading="lazy" decoding="async">
       <figcaption>${L(lang, "Fenggang, Dongguan — 4,500 m² under one roof.", "东莞凤岗 — 4,500 m² 单一厂区。")}</figcaption>
     </figure>
   </div>
@@ -205,14 +205,14 @@ export function jsonld(lang) {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: L(lang, "Home", "首页"), item: "https://www.xingyoujia.com" + href(lang) },
-        { "@type": "ListItem", position: 2, name: L(lang, "About", "关于"), item: "https://www.xingyoujia.com" + href(lang, "about") }
+        { "@type": "ListItem", position: 1, name: L(lang, "Home", "首页"), item: "https://www.fengjing-tech.com" + href(lang) },
+        { "@type": "ListItem", position: 2, name: L(lang, "About", "关于"), item: "https://www.fengjing-tech.com" + href(lang, "about") }
       ]
     },
     {
       "@context": "https://schema.org",
       "@type": "AboutPage",
-      name: L(lang, "About Xingyoujia", "关于兴友佳"),
+      name: L(lang, "About Fengjing Tech", "关于峰景科技"),
       mainEntity: { "@id": site.url + "/#org" }
     }
   ];

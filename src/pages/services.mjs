@@ -4,11 +4,11 @@ import { pick, href, btn, secHead, pageHero, quoteBand, eyebrow, arrow, productC
 export const key = "services";
 export const meta = {
   en: {
-    title: "Manufacturing services — prototype to production | Xingyoujia",
+    title: "Manufacturing services — prototype to production | Fengjing Tech",
     desc: "CNC machining, stamping, sheet metal, machined plastics, finishing and assembly from one factory in Dongguan. Prototypes from one piece, production to a million, with first-article reports and export paperwork."
   },
   zh: {
-    title: "制造服务 — 从打样到量产 | 兴友佳",
+    title: "制造服务 — 从打样到量产 | 峰景科技",
     desc: "东莞自有工厂提供数控加工、冲压、钣金、工程塑料、表面处理与装配服务。从 1 件打样到百万件量产，附首件报告与出口文件。"
   }
 };
@@ -187,17 +187,17 @@ export function jsonld(lang) {
       provider: {
         "@type": "Organization",
         name: L(lang, "Dongguan Xingyoujia Hardware Technology Co., Ltd.", "东莞市兴友佳五金科技有限公司"),
-        url: "https://www.xingyoujia.com"
+        url: "https://www.fengjing-tech.com"
       },
       areaServed: ["Europe", "North America", "Southeast Asia"],
-      url: "https://www.xingyoujia.com" + href(lang, "services")
+      url: "https://www.fengjing-tech.com" + href(lang, "services")
     },
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: L(lang, "Home", "首页"), item: "https://www.xingyoujia.com" + href(lang) },
-        { "@type": "ListItem", position: 2, name: L(lang, "Services", "服务"), item: "https://www.xingyoujia.com" + href(lang, "services") }
+        { "@type": "ListItem", position: 1, name: L(lang, "Home", "首页"), item: "https://www.fengjing-tech.com" + href(lang) },
+        { "@type": "ListItem", position: 2, name: L(lang, "Services", "服务"), item: "https://www.fengjing-tech.com" + href(lang, "services") }
       ]
     }
   ];

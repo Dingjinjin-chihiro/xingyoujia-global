@@ -4,11 +4,11 @@ import { href, pageHero, eyebrow, arrow, pick, secHead } from "../ui.mjs";
 export const key = "contact";
 export const meta = {
   en: {
-    title: "Contact — request a quote from Xingyoujia | Dongguan, China",
+    title: "Contact — request a quote from Fengjing Tech | Dongguan, China",
     desc: "Send a drawing and a quantity for a quote within one working day. Email ceolu@xingyoujia.cn, call or WhatsApp +86 139 2280 5209, or use the enquiry form. Fenggang, Dongguan, Guangdong."
   },
   zh: {
-    title: "联系我们 — 兴友佳报价咨询 | 中国东莞",
+    title: "联系我们 — 峰景科技报价咨询 | 中国东莞",
     desc: "发图纸与数量，一个工作日内报价。邮箱 ceolu@xingyoujia.cn，电话/WhatsApp +86 139 2280 5209，或使用询价表单。广东省东莞市凤岗镇。"
   }
 };
@@ -44,7 +44,7 @@ function formBlock(lang) {
   const proc = L(lang, ["CNC turning", "CNC milling", "Sheet metal & laser", "Stamping", "Machined plastics", "Not sure — advise me"],
     ["数控车削", "数控铣削", "钣金与激光", "冲压", "工程塑料加工", "不确定，请建议"]);
   return `<form class="qform" id="quote" action="${form.endpoint}" method="POST" data-quote-form data-endpoint="${form.ajax}" novalidate>
-  <input type="hidden" name="_subject" value="New enquiry — xingyoujia.com">
+  <input type="hidden" name="_subject" value="New enquiry — fengjing-tech.com">
   <input type="hidden" name="_template" value="table">
   <input type="hidden" name="_captcha" value="false">
   <input type="hidden" name="_next" value="${lang === "zh" ? form.next.zh : form.next.en}">
@@ -124,7 +124,7 @@ function mapBlock(lang) {
         "凤岗在深圳与东莞之间，距宝安机场约 40 分钟，到香港一小时。来访可以直接看到做自己零件的设备。"
       )
     })}
-    <div class="map__box" data-map data-src="${m.embed}" data-title="${L(lang, "Map of Fenggang, Dongguan with the Xingyoujia factory marked", "凤岗地图，标注兴友佳工厂位置")}">
+    <div class="map__box" data-map data-src="${m.embed}" data-title="${L(lang, "Map of Fenggang, Dongguan with the Fengjing Tech factory marked", "凤岗地图，标注峰景科技工厂位置")}">
       <div class="map__canvas">
         <img class="map__img" src="/assets/img/${m.image}" alt="${L(lang, "Map of the Fenggang area of Dongguan with the factory plotted", "东莞凤岗一带地图，已标出工厂位置")}" width="1024" height="768" loading="lazy" decoding="async">
         <span class="map__pin" aria-hidden="true"></span>
@@ -210,7 +210,8 @@ export function jsonld(lang) {
       "@type": "ContactPage",
       mainEntity: {
         "@type": "Organization",
-        name: site.word,
+        name: pick(site.name, lang),
+        legalName: pick(site.legal, lang),
         email: c.email,
         telephone: c.phone,
         address: {

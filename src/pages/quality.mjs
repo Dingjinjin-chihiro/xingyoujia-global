@@ -5,11 +5,11 @@ import { site } from "../config.mjs";
 export const key = "quality";
 export const meta = {
   en: {
-    title: "Quality — ISO 9001:2015, inspection reports, RoHS | Xingyoujia",
+    title: "Quality — ISO 9001:2015, inspection reports, RoHS | Fengjing Tech",
     desc: "How parts are checked: incoming material analysis, first-article inspection, in-process gauging, AQL final inspection and a report in every box. Instruments, documents and what we do not claim."
   },
   zh: {
-    title: "质量 — ISO 9001:2015、检验报告、RoHS | 兴友佳",
+    title: "质量 — ISO 9001:2015、检验报告、RoHS | 峰景科技",
     desc: "零件如何被检验：来料材质分析、首件检验、过程测量、AQL 终检，每箱附报告。含检测设备、文件清单与我们不做的承诺。"
   }
 };
@@ -108,8 +108,8 @@ export function jsonld(lang) {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: L(lang, "Home", "首页"), item: "https://www.xingyoujia.com" + href(lang) },
-        { "@type": "ListItem", position: 2, name: L(lang, "Quality", "质量"), item: "https://www.xingyoujia.com" + href(lang, "quality") }
+        { "@type": "ListItem", position: 1, name: L(lang, "Home", "首页"), item: "https://www.fengjing-tech.com" + href(lang) },
+        { "@type": "ListItem", position: 2, name: L(lang, "Quality", "质量"), item: "https://www.fengjing-tech.com" + href(lang, "quality") }
       ]
     },
     {

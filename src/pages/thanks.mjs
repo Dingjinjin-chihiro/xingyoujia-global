@@ -4,8 +4,8 @@ import { href, btn, eyebrow } from "../ui.mjs";
 
 export const key = "thank-you";
 export const meta = {
-  en: { title: "Enquiry sent — Xingyoujia", desc: "Your enquiry reached the factory. We reply within one working day, usually sooner." },
-  zh: { title: "询价已收到 — 兴友佳", desc: "你的询价已到工厂。我们在一个工作日内回复，通常更快。" }
+  en: { title: "Enquiry sent — Fengjing Tech", desc: "Your enquiry reached the factory. We reply within one working day, usually sooner." },
+  zh: { title: "询价已收到 — 峰景科技", desc: "你的询价已到工厂。我们在一个工作日内回复，通常更快。" }
 };
 
 const L = (lang, en, zh) => (lang === "zh" ? zh : en);

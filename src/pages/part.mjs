@@ -51,7 +51,7 @@ export function meta(lang, p) {
   const name = pick(p.name, lang);
   const blurb = pick(p.blurb, lang);
   return {
-    title: name + " — " + catLabel(lang, p) + " | " + (lang === "zh" ? "兴友佳" : "XINGYOUJIA"),
+    title: name + " — " + catLabel(lang, p) + " | " + (lang === "zh" ? "峰景科技" : "FENGJING TECH"),
     desc: blurb.length > 155 ? blurb.slice(0, 152) + "…" : blurb
   };
 }

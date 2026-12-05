@@ -4,11 +4,11 @@ import { pick, href, pageHero, quoteBand, productCard, arrow } from "../ui.mjs";
 export const key = "products";
 export const meta = {
   en: {
-    title: "Parts catalogue — pulleys, gears, knobs, housings, shafts | Xingyoujia",
+    title: "Parts catalogue — pulleys, gears, knobs, housings, shafts | Fengjing Tech",
     desc: "Fifteen representative parts with material, process, tolerance and finish: aluminium pulleys, bronze worm gears, knobs, milled housings, copper contact pins, welded brackets and moulded plastics. Custom to drawing."
   },
   zh: {
-    title: "产品目录 — 滑轮、齿轮、旋钮、壳体、轴类 | 兴友佳",
+    title: "产品目录 — 滑轮、齿轮、旋钮、壳体、轴类 | 峰景科技",
     desc: "十五个代表性零件，含材料、工艺、公差与表面处理：铝滑轮、青铜蜗轮、旋钮、铣削壳体、紫铜触点针、焊接支架与注塑塑料件。可按图定制。"
   }
 };
@@ -87,8 +87,8 @@ export function jsonld(lang) {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: L(lang, "Home", "首页"), item: "https://www.xingyoujia.com" + href(lang) },
-        { "@type": "ListItem", position: 2, name: label, item: "https://www.xingyoujia.com" + href(lang, "products") }
+        { "@type": "ListItem", position: 1, name: L(lang, "Home", "首页"), item: "https://www.fengjing-tech.com" + href(lang) },
+        { "@type": "ListItem", position: 2, name: label, item: "https://www.fengjing-tech.com" + href(lang, "products") }
       ]
     },
     {
@@ -100,7 +100,7 @@ export function jsonld(lang) {
         "@type": "ListItem",
         position: i + 1,
         name: pick(p.name, lang),
-        url: "https://www.xingyoujia.com" + (lang === "zh" ? "/zh/parts/" : "/parts/") + p.slug + "/"
+        url: "https://www.fengjing-tech.com" + (lang === "zh" ? "/zh/parts/" : "/parts/") + p.slug + "/"
       }))
     }
   ];

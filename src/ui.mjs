@@ -10,7 +10,7 @@ export const altHref = (lang, key) => href(other(lang), key);
 export const partHref = (lang, slug) => (lang === "zh" ? "/zh/parts/" : "/parts/") + slug + "/";
 // Asset versions: bump both numbers whenever main.css or main.js change, so a cached
 // copy of one file never pairs with an older copy of the other.
-export const V = { css: "4", js: "4" };
+export const V = { css: "5", js: "4" };
 
 const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -118,7 +118,7 @@ export function footer(lang) {
   <div class="shell">
     <div class="foot__top">
       <div class="foot__brand">
-        <p class="foot__word">${site.word}</p>
+        <p class="foot__word">${lang === "zh" ? site.name.zh : site.word}</p>
         <p class="foot__tag">${L("The small parts that make big products work.", "让大产品成立的小零件。")}</p>
         <address>
           ${esc(pick(c.address, lang))}<br>
