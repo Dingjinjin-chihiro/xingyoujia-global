@@ -7,6 +7,8 @@ export const site = {
     en: "Dongguan Xingyoujia Hardware Technology Co., Ltd.",
     zh: "东莞市兴友佳五金科技有限公司"
   },
+  // Public URL used in sharing tags while the custom domain is not live yet.
+  ogImage: "https://dingjinjin-chihiro.github.io/xingyoujia-global/assets/img/factory-hero.webp",
   url: "https://www.xingyoujia.com",
   founded: 1999,
   languages: {

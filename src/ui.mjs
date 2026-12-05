@@ -23,7 +23,7 @@ export function head({ lang, key, title, desc, jsonld }) {
   const canonical = site.url + h;
   const en = site.url + href("en", key);
   const zh = site.url + href("zh", key);
-  const img = site.url + "/assets/img/factory-hero.webp";
+  const img = site.ogImage;
   const blocks = (jsonld || []).map(
     (b) => '<script type="application/ld+json">' + JSON.stringify(b, null, 2) + "</script>"
   );
@@ -46,6 +46,7 @@ export function head({ lang, key, title, desc, jsonld }) {
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${canonical}">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="${img}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6f3ec">
