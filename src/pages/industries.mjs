@@ -1,3 +1,4 @@
+import { site } from "../config.mjs";
 import { industries } from "../data.mjs";
 import { pick, href, pageHero, quoteBand, arrow } from "../ui.mjs";
 
@@ -8,7 +9,7 @@ export const meta = {
     desc: "Precision hardware for automotive, medical devices, industrial automation, robotics, aerospace and home appliances: tolerances, finishing and documentation matched to each industry's audit."
   },
   zh: {
-    title: "服务行业 — 汽车、医疗、自动化、机器人 | 峰景科技",
+    title: "服务行业 — 汽车、医疗、自动化、机器人 | " + site.name.zh,
     desc: "为汽车、医疗器械、工业自动化、机器人、航空航天与家用电器提供精密五金件：公差、表面处理与文件体系按各行业的审核要求匹配。"
   }
 };

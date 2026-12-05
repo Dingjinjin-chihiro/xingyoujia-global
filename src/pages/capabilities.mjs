@@ -1,3 +1,4 @@
+import { site } from "../config.mjs";
 import { processes, equipment, materials, finishes, tolerances } from "../data.mjs";
 import { pick, href, btn, secHead, pageHero, quoteBand, eyebrow, arrow } from "../ui.mjs";
 
@@ -8,7 +9,7 @@ export const meta = {
     desc: "Eight in-house processes on 100+ machines: CNC turning to ±0.01 mm, 38 machining centres, 26 automatic lathes, 12 presses, sheet metal and laser welding, machined plastics, grinding and assembly. Materials, finishes and tolerance table."
   },
   zh: {
-    title: "制造能力 — 数控车削、铣削、冲压与表面处理 | 峰景科技",
+    title: "制造能力 — 数控车削、铣削、冲压与表面处理 | " + site.name.zh,
     desc: "100 多台设备、八道自有工序：数控车削可达 ±0.01 mm、38 台加工中心、26 台自动车床、12 台冲床，含钣金激光焊接、工程塑料加工、磨削与装配。附材料、表面处理与公差表。"
   }
 };

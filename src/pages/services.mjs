@@ -1,3 +1,4 @@
+import { site } from "../config.mjs";
 import { products } from "../data.mjs";
 import { pick, href, btn, secHead, pageHero, quoteBand, eyebrow, arrow, productCard } from "../ui.mjs";
 
@@ -8,7 +9,7 @@ export const meta = {
     desc: "CNC machining, stamping, sheet metal, machined plastics, finishing and assembly from one factory in Dongguan. Prototypes from one piece, production to a million, with first-article reports and export paperwork."
   },
   zh: {
-    title: "制造服务 — 从打样到量产 | 峰景科技",
+    title: "制造服务 — 从打样到量产 | " + site.name.zh,
     desc: "东莞自有工厂提供数控加工、冲压、钣金、工程塑料、表面处理与装配服务。从 1 件打样到百万件量产，附首件报告与出口文件。"
   }
 };

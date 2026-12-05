@@ -1,8 +1,10 @@
 // Site-wide constants. Edit here, then run `node build.mjs`.
+const brandZh = "峰景科技";
+
 export const site = {
   word: "FENGJING TECH",
-  name: { en: "Fengjing Tech", zh: "峰景科技" },
-  descriptor: { en: "Precision Hardware", zh: "峰景科技 · 精密五金" },
+  name: { en: "Fengjing Tech", zh: brandZh },
+  descriptor: { en: "Precision Hardware", zh: brandZh + " · 精密五金" },
   legal: {
     en: "Dongguan Xingyoujia Hardware Technology Co., Ltd.",
     zh: "东莞市兴友佳五金科技有限公司"

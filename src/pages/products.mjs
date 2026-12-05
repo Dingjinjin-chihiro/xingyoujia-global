@@ -1,3 +1,4 @@
+import { site } from "../config.mjs";
 import { products, productCats } from "../data.mjs";
 import { pick, href, pageHero, quoteBand, productCard, arrow } from "../ui.mjs";
 
@@ -8,7 +9,7 @@ export const meta = {
     desc: "Fifteen representative parts with material, process, tolerance and finish: aluminium pulleys, bronze worm gears, knobs, milled housings, copper contact pins, welded brackets and moulded plastics. Custom to drawing."
   },
   zh: {
-    title: "产品目录 — 滑轮、齿轮、旋钮、壳体、轴类 | 峰景科技",
+    title: "产品目录 — 滑轮、齿轮、旋钮、壳体、轴类 | " + site.name.zh,
     desc: "十五个代表性零件，含材料、工艺、公差与表面处理：铝滑轮、青铜蜗轮、旋钮、铣削壳体、紫铜触点针、焊接支架与注塑塑料件。可按图定制。"
   }
 };

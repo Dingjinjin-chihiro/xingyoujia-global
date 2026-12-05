@@ -9,7 +9,7 @@ export const meta = {
     desc: "A 4,500 m² hardware factory in Dongguan since 1999: CNC turning, milling, automatic lathing and stamping to ±0.02 mm, with ISO 9001:2015 quality and export paperwork. Bilingual EN/ZH."
   },
   zh: {
-    title: "峰景科技精密五金 — 东莞数控车削、铣削与冲压加工",
+    title: site.name.zh + "精密五金 — 东莞数控车削、铣削与冲压加工",
     desc: "1999 年创立于东莞的 4,500 m² 五金工厂：数控车削、铣削、自动车床与冲压，常规公差 ±0.02 mm，ISO 9001:2015 质量体系与完整出口文件。中英双语。"
   }
 };
@@ -35,7 +35,7 @@ function hero(lang) {
       </ul>
     </div>
     <figure class="hero__fig" data-parallax>
-      <img src="/assets/img/factory-hero.webp" alt="${zh ? "峰景科技车间内的数控加工中心正在加工铝件" : "CNC machining centres cutting aluminium parts inside the Fengjing Tech workshop"}" width="1536" height="1104" fetchpriority="high" decoding="async">
+      <img src="/assets/img/factory-hero.webp" alt="${zh ? site.name.zh + "车间内的数控加工中心正在加工铝件" : "CNC machining centres cutting aluminium parts inside the Fengjing Tech workshop"}" width="1536" height="1104" fetchpriority="high" decoding="async">
       <figcaption><span>${zh ? "东莞 · 凤岗" : "Fenggang, Dongguan"}</span><span>${zh ? "4,500 m² · 100+ 台设备" : "4,500 m² · 100+ machines"}</span></figcaption>
     </figure>
   </div>
@@ -189,7 +189,7 @@ function times(lang) {
     <div class="times__head" data-reveal>
       ${eyebrow(zh ? "时间线" : "Since 1999", "07")}
       <h2>${zh ? "二十六年，一个车间长成一座工厂。" : "Twenty-six years, one workshop into one plant."}</h2>
-      <a class="link-more" href="${href(lang, "about")}">${zh ? "关于峰景科技" : "About Fengjing Tech"}${arrow()}</a>
+      <a class="link-more" href="${href(lang, "about")}">${zh ? "关于" + site.name.zh : "About Fengjing Tech"}${arrow()}</a>
     </div>
     ${timeline(lang, tl)}
   </div>

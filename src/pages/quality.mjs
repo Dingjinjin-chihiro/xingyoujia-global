@@ -9,7 +9,7 @@ export const meta = {
     desc: "How parts are checked: incoming material analysis, first-article inspection, in-process gauging, AQL final inspection and a report in every box. Instruments, documents and what we do not claim."
   },
   zh: {
-    title: "质量 — ISO 9001:2015、检验报告、RoHS | 峰景科技",
+    title: "质量 — ISO 9001:2015、检验报告、RoHS | " + site.name.zh,
     desc: "零件如何被检验：来料材质分析、首件检验、过程测量、AQL 终检，每箱附报告。含检测设备、文件清单与我们不做的承诺。"
   }
 };

@@ -8,7 +8,7 @@ export const meta = {
     desc: "Send a drawing and a quantity for a quote within one working day. Email ceolu@xingyoujia.cn, call or WhatsApp +86 139 2280 5209, or use the enquiry form. Fenggang, Dongguan, Guangdong."
   },
   zh: {
-    title: "联系我们 — 峰景科技报价咨询 | 中国东莞",
+    title: "联系我们 — " + site.name.zh + "报价咨询 | 中国东莞",
     desc: "发图纸与数量，一个工作日内报价。邮箱 ceolu@xingyoujia.cn，电话/WhatsApp +86 139 2280 5209，或使用询价表单。广东省东莞市凤岗镇。"
   }
 };
@@ -124,7 +124,7 @@ function mapBlock(lang) {
         "凤岗在深圳与东莞之间，距宝安机场约 40 分钟，到香港一小时。来访可以直接看到做自己零件的设备。"
       )
     })}
-    <div class="map__box" data-map data-src="${m.embed}" data-title="${L(lang, "Map of Fenggang, Dongguan with the Fengjing Tech factory marked", "凤岗地图，标注峰景科技工厂位置")}">
+    <div class="map__box" data-map data-src="${m.embed}" data-title="${L(lang, "Map of Fenggang, Dongguan with the Fengjing Tech factory marked", "凤岗地图，标注" + site.name.zh + "工厂位置")}">
       <div class="map__canvas">
         <img class="map__img" src="/assets/img/${m.image}" alt="${L(lang, "Map of the Fenggang area of Dongguan with the factory plotted", "东莞凤岗一带地图，已标出工厂位置")}" width="1024" height="768" loading="lazy" decoding="async">
         <span class="map__pin" aria-hidden="true"></span>

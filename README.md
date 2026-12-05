@@ -50,6 +50,12 @@ assets/img, assets/fonts  photography, stitched map, self-hosted fonts
 Every visible string lives in `{ en, zh }` pairs under `src/`. Edit content there, run
 `node build.mjs`, commit the generated HTML — that is the whole publish step.
 
+**Brand name.** `brandZh` at the top of `src/config.mjs` is the single source for the Chinese
+display name. `site.name.zh`, `site.descriptor.zh`, every page title, image `alt` and the JSON-LD
+`name` derive from it; change that one line and rebuild. The English wordmark (`site.word`,
+`site.name.en`), canonical domain (`site.url`) and legal entity (`site.legal.zh`) are separate:
+a different Chinese name may imply a different pinyin, domain or registered company.
+
 ## Navigation
 
 Six top-level items, in this order: **Home · About us · Services · Capabilities · Industries ·
@@ -230,6 +236,11 @@ python -m http.server 8101
 所有可见文案都是 `src/` 里的 `{ en, zh }` 对照（8 道工序、15 个零件、6 个行业、材料、表面处理、
 公差、设备、资质、产能、团队、文件、时间线、FAQ）。改内容 → `node build.mjs` → 提交生成的 HTML，
 就是全部发布步骤。
+
+**品牌名。** `src/config.mjs` 顶部的 `brandZh` 是中文展示名的唯一来源：`site.name.zh`、
+`site.descriptor.zh`、各页 title、图片 `alt` 与 JSON-LD 的 `name` 都由它派生。改这一行再构建即可。
+英文 wordmark（`site.word`、`site.name.en`）、规范域（`site.url`）与法律主体（`site.legal.zh`）
+各自独立——换中文名可能同时意味着换拼音、换域名或换登记主体。
 
 ## 导航结构
 
