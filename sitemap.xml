@@ -19,6 +19,42 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://www.xingyoujia.com/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.xingyoujia.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.xingyoujia.com/zh/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.xingyoujia.com/about/"/>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.xingyoujia.com/zh/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.xingyoujia.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.xingyoujia.com/zh/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.xingyoujia.com/about/"/>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.xingyoujia.com/services/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.xingyoujia.com/services/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.xingyoujia.com/zh/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.xingyoujia.com/services/"/>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.xingyoujia.com/zh/services/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.xingyoujia.com/services/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.xingyoujia.com/zh/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.xingyoujia.com/services/"/>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.xingyoujia.com/capabilities/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.xingyoujia.com/capabilities/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.xingyoujia.com/zh/capabilities/"/>
@@ -86,24 +122,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.xingyoujia.com/quality/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.xingyoujia.com/zh/quality/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.xingyoujia.com/quality/"/>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.xingyoujia.com/about/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.xingyoujia.com/about/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.xingyoujia.com/zh/about/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.xingyoujia.com/about/"/>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.xingyoujia.com/zh/about/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.xingyoujia.com/about/"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.xingyoujia.com/zh/about/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.xingyoujia.com/about/"/>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

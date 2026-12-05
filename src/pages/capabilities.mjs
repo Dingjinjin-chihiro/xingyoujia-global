@@ -174,6 +174,26 @@ export function body(lang) {
     </div>
   </div>
 </section>` +
+    `<section class="qual" id="quality">
+  <div class="shell qual__in">
+    <div data-reveal>
+      ${eyebrow(L(lang, "Quality", "质量"), "Q")}
+      <h2>${L(lang, "The capability is only real if it is measured.", "能力只有被测量，才算数。")}</h2>
+      <p>${L(
+        lang,
+        "Every process above ends at the same bench: first article checked against the drawing, in-process gauges at a fixed frequency, AQL sampling before packing, and a report in the box. Quality sits inside the capability, not beside it.",
+        "上面每道工序都收在同一张检验台：首件对图、过程按频次测量、装箱前 AQL 抽检、报告随箱。质量在能力之内，不在能力之外。"
+      )}</p>
+      <a class="link-more" href="${href(lang, "quality")}">${L(lang, "Quality system & documents", "质量体系与文件")}${arrow()}</a>
+    </div>
+    <ul class="ticks" data-reveal data-delay="1">
+      <li>${L(lang, "ISO 9001:2015 quality system, certified since 2015", "ISO 9001:2015 质量体系，2015 年起认证")}</li>
+      <li>${L(lang, "Eight instruments in-house: alloy grade, plating thickness, hardness, roughness", "自有八台检测仪器：合金牌号、镀层厚度、硬度、粗糙度")}</li>
+      <li>${L(lang, "FAI report and dimensional record on every first run", "每次首件附 FAI 报告与尺寸记录")}</li>
+      <li>${L(lang, "Material certificates and RoHS declarations on request", "可按需提供材质证明与 RoHS 声明")}</li>
+    </ul>
+  </div>
+</section>` +
     quoteBand(lang, {
       title: L(lang, "Tell us the process, or let us choose it.", "指定工艺，或交给我们选。"),
       text: L(

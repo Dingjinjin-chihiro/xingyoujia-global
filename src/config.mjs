@@ -58,12 +58,12 @@ export const form = {
 };
 
 export const nav = [
-  { key: "capabilities", href: "capabilities.html", en: "Capabilities", zh: "制造能力" },
-  { key: "products", href: "products.html", en: "Products", zh: "产品" },
-  { key: "industries", href: "industries.html", en: "Industries", zh: "行业" },
-  { key: "quality", href: "quality.html", en: "Quality", zh: "质量" },
-  { key: "about", href: "about.html", en: "About", zh: "关于" },
-  { key: "contact", href: "contact.html", en: "Contact", zh: "联系" }
+  { key: "", href: "", en: "Home", zh: "首页" },
+  { key: "about", href: "about.html", en: "About us", zh: "关于我们" },
+  { key: "services", href: "services.html", en: "Services", zh: "服务" },
+  { key: "capabilities", href: "capabilities.html", en: "Capabilities", zh: "能力" },
+  { key: "industries", href: "industries.html", en: "Industries", zh: "产业" },
+  { key: "contact", href: "contact.html", en: "Contact", zh: "联系方式" }
 ];
 
 export const stats = [

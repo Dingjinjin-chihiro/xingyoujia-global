@@ -4,6 +4,7 @@ import { site } from "./src/config.mjs";
 import { products } from "./src/data.mjs";
 import { layout } from "./src/ui.mjs";
 import * as home from "./src/pages/home.mjs";
+import * as services from "./src/pages/services.mjs";
 import * as capabilities from "./src/pages/capabilities.mjs";
 import * as productsPage from "./src/pages/products.mjs";
 import * as industries from "./src/pages/industries.mjs";
@@ -16,7 +17,7 @@ import * as notfound from "./src/pages/notfound.mjs";
 
 const root = new URL(".", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
 const BASE = process.env.BASE || "";
-const pages = [home, capabilities, productsPage, industries, quality, about, contact];
+const pages = [home, about, services, capabilities, productsPage, industries, quality, contact];
 
 let count = 0;
 let bytes = 0;

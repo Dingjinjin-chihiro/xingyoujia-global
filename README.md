@@ -15,11 +15,11 @@ JavaScript disabled.
 | --- | --- |
 | Generator | `build.mjs` + ES modules in `src/`, zero dependencies |
 | Markup | semantic HTML5, one `<h1>` per page, `<main id="main">`, skip link |
-| CSS | one hand-written file, 58.5 KB, custom properties, no framework |
-| JS | one 14.2 KB file of progressive enhancement (`assets/js/main.js`) |
+| CSS | one hand-written file, 59.4 KB, custom properties, no framework |
+| JS | one 14.0 KB file of progressive enhancement (`assets/js/main.js`) |
 | Fonts | self-hosted variable Manrope + Inter (woff2, 172 KB total), system CJK fallbacks |
 | Images | 40 WebP files, 2.8 MB total, intrinsic `width`/`height`, lazy below the fold |
-| Output | 48 HTML files: 7 pages × 2 languages, 15 part pages × 2, thank-you × 2, 404 × 2 — plus `sitemap.xml` (44 URLs), `robots.txt`, `.nojekyll` |
+| Output | 50 HTML files: 8 pages × 2 languages, 15 part pages × 2, thank-you × 2, 404 × 2 — plus `sitemap.xml` (46 URLs), `robots.txt`, `.nojekyll` |
 
 ## Build
 
@@ -39,8 +39,8 @@ build.mjs                 generator (pages, 15 part pages, sitemap, robots, .noj
 src/config.mjs            site constants: name, address, phone, map, form endpoint, nav, stats
 src/data.mjs              bilingual content: 8 processes, 15 parts, 6 industries, materials…
 src/ui.mjs                page shell, header, footer, cards, tables, CTA band, JSON-LD head
-src/pages/*.mjs           one module per page (home, capabilities, products, part, industries,
-                          quality, about, contact, thanks, notfound)
+src/pages/*.mjs           one module per page (home, about, services, capabilities, products,
+                          part, industries, quality, contact, thanks, notfound)
 assets/css/main.css       design system + layout + motion layer
 assets/js/main.js         header, theme, reveal, counters, filters, parallax, map loader, form
 assets/img, assets/fonts  photography, stitched map, self-hosted fonts
@@ -49,15 +49,27 @@ assets/img, assets/fonts  photography, stitched map, self-hosted fonts
 Every visible string lives in `{ en, zh }` pairs under `src/`. Edit content there, run
 `node build.mjs`, commit the generated HTML — that is the whole publish step.
 
+## Navigation
+
+Six top-level items, in this order: **Home · About us · Services · Capabilities · Industries ·
+Contact**. Quality is treated as part of capability: it is a section on the Capabilities page
+(`/capabilities/#quality`) and keeps its own detail page at `/quality/`. Products is still a
+first-class page at `/products/`, but it is deliberately not a seventh nav item — it is reached
+from the Services page, the home showcase and the footer's “Part catalogue” link. Change the
+order once, in `src/config.mjs` (`nav`).
+
 ## What is on the site
 
 - **Home** — hero with factory photograph, industry marquee, four count-up statistics, a
   "three parts, close up" showcase of real components, eight processes, the 15-part grid,
   the five quality gates, a four-photo factory strip, industries, timeline and a contact block.
+- **Services** — the six-item navigation's service page: one drawing to a boxed lot, the route as
+  the service, four engagement stages (prototype, low volume, volume, assembly & fulfilment), a
+  quality summary linked to Capabilities and three representative parts.
 - **Capabilities** — eight in-house processes (turning, milling, automatic lathe, stamping,
   sheet metal & laser, plastics, grinding/finishing, assembly), each with a photo, four specs and
   three proof points; equipment, material and tolerance tables; a stamped/formed/laser-welded
-  showcase.
+  showcase; and a quality section (`#quality`) that links to the full `/quality/` page.
 - **Products + 15 part pages** — filterable catalogue (turning / milling / gears / sheet metal /
   plastics) plus one page per part at `/parts/<slug>/` and `/zh/parts/<slug>/`: large photo,
   material, process route, tolerance, finish, lead time, 11-row specification table, five-step
@@ -71,7 +83,8 @@ Every visible string lives in `{ en, zh }` pairs under `src/`. Edit content ther
   visitor presses "Open interactive map". Links to Google Maps, OSM and Amap are always present.
 - **About / Quality** — story, timeline, values, six qualifications (ISO 9001:2015, RoHS,
   export licence, patents, trademarks, SGS-style test reports), capacity table by process,
-  team photographs, lab instruments, document list and six FAQs.
+  team photographs, lab instruments, document list and six FAQs. Quality is linked from the
+  Capabilities section rather than being a separate top-level nav item.
 
 ## Design
 
@@ -117,30 +130,31 @@ both optional, both swappable in `src/config.mjs` without touching the theme lay
 
 | Check | Result |
 | --- | --- |
-| Pages | 48 HTML (24 EN + 24 ZH), 44 sitemap URLs |
-| axe-core, light + dark, WCAG 2.0/2.1/2.2 A + AA at 1440 & 390 | 96 light + 96 dark page/viewport runs — **0 violations**, **0 horizontal overflow** |
-| DOM audit at 360 / 768 / 1440 / 1920 | 192 runs — no duplicate ids, one `h1` per page, no skipped heading level, no image without `alt`, **0 horizontal overflow** |
-| Internal links / images | 1,806 links + 288 images — **0 broken**, every `#anchor` resolves |
-| JSON-LD | 86 blocks — **0 parse errors** (30 × Product, 42 × BreadcrumbList, Organization, WebSite, ItemList, FAQPage, AboutPage, ContactPage, WebPage) |
-| Meta | title, description, canonical and EN/ZH `hreflang` on all 48 pages |
-| Home weight (cold, local, 1440) | 6 requests · 301 KB above the fold · load 977 ms |
+| Pages | 50 HTML (25 EN + 25 ZH), 46 sitemap URLs |
+| axe-core, light + dark, WCAG 2.0/2.1/2.2 A + AA at 1440 & 390 | 104 light + 104 dark runs (including the open mobile menu) — **0 violations**, **0 horizontal overflow** |
+| DOM audit at 360 / 768 / 1440 / 1920 | 200 runs — no duplicate ids, one `h1` per page, no skipped heading level, no image without `alt`, **0 horizontal overflow** |
+| Internal links / images | 1,890 links + 296 images — **0 broken**, every `#anchor` resolves |
+| JSON-LD | 90 blocks — **0 parse errors** (30 × Product, 44 × BreadcrumbList, 2 × Service, Organization, WebSite, ItemList, FAQPage, AboutPage, ContactPage, WebPage) |
+| Meta | title, description, canonical and EN/ZH `hreflang` on all 50 pages |
+| Home weight (cold, local, 1440) | 6 requests · 309 KB transferred · load 151 ms |
 | Enquiry form | markup posts natively to FormSubmit; AJAX success path shows confirmation and redirects, blocked endpoint falls back to a mail draft — both tested with a mocked endpoint, 0 page errors |
 | Map | 0 iframes before click → 1 after, `aria-expanded` flips, OSM URL correct |
 | Reduced motion | `html.motion` absent, content at `opacity: 1`, no `translate` |
 | Colour theme | OS default on first load; header toggle persists through reload (`xyj-theme`); an OS change is followed only while no choice is pinned; no-JS dark and light pages correct; `theme-color` repainted; 0 page errors at 360–1440 |
+| Navigation | Six items in the requested order at 1440; all six fit at 901 px with no header overlap; a labelled menu button replaces them at ≤900; the no-JS menu is a static full-width list with the burger hidden |
 
 Reproduce:
 
 ```bash
 cd C:/PROJ/_aa
-node _r14-axe.mjs     # axe over 48 pages × 2 viewports
-node _new-links.mjs   # links, anchors, JSON-LD, meta
-node _r14-dom.mjs     # structure + overflow at 4 widths
-node _r14-form.mjs    # form success/failure paths, no-JS markup, ?part= prefill
-node _r14-shot.mjs    # 18 screenshots (desktop + 390) into C:/PROJ/_tmp/r14/
-node _r15-axe.mjs     # axe over 48 pages × 2 viewports in dark mode
-node _r15-axe-light.mjs # same sweep in light mode
-node _r15-theme.mjs   # toggle, persistence, no-JS, theme-color, header widths
+node _r16-axe.mjs light  # axe over 50 pages × 2 viewports + open menu, light
+node _r16-axe.mjs dark   # same sweep in dark mode
+node _new-links.mjs      # links, anchors, JSON-LD, meta
+node _r14-dom.mjs        # structure + overflow at 4 widths
+node _r14-form.mjs       # form success/failure paths, no-JS markup, ?part= prefill
+node _r16-probe.mjs      # header geometry and overflow at 11 widths
+node _r16-shot.mjs       # services/nav screenshots into C:/PROJ/_tmp/r16/
+node _r15-theme.mjs      # toggle, persistence, no-JS, theme-color, header widths
 ```
 
 ## FormSubmit — one-time activation
@@ -182,12 +196,12 @@ Live: https://dingjinjin-chihiro.github.io/xingyoujia-global/ — the canonical 
 ## 技术构成
 
 - 生成器：`build.mjs` + `src/` 下的 ES 模块，零依赖
-- 样式：单个手写 `main.css`（58.5 KB），自定义属性，无框架
-- 脚本：单个 `main.js`（14.2 KB），只做渐进增强
+- 样式：单个手写 `main.css`（59.4 KB），自定义属性，无框架
+- 脚本：单个 `main.js`（14.0 KB），只做渐进增强
 - 字体：自托管可变字体 Manrope + Inter（woff2，共 172 KB），中文回退系统字体
 - 图片：40 张 WebP，共 2.8 MB，全部带 `width`/`height`，首屏以下懒加载
-- 产物：48 个 HTML（7 页 × 2 语言 + 15 个零件页 × 2 + 2 个感谢页 + 2 个 404），外加
-  `sitemap.xml`（44 条 URL）、`robots.txt`、`.nojekyll`
+- 产物：50 个 HTML（8 页 × 2 语言 + 15 个零件页 × 2 + 2 个感谢页 + 2 个 404），外加
+  `sitemap.xml`（46 条 URL）、`robots.txt`、`.nojekyll`
 
 构建与预览：
 
@@ -205,12 +219,22 @@ python -m http.server 8101
 公差、设备、资质、产能、团队、文件、时间线、FAQ）。改内容 → `node build.mjs` → 提交生成的 HTML，
 就是全部发布步骤。
 
+## 导航结构
+
+主导航固定六项，按顺序：**首页 · 关于我们 · 服务 · 能力 · 产业 · 联系方式**。质量归入能力：
+它是能力页里的一节（`/capabilities/#quality`），同时保留独立的 `/quality/` 详情页。产品仍是
+`/products/` 的一级页面，但为了遵守六项导航，不作为第七项出现——从服务页、首页零件展示和页脚
+“零件目录”进入。顺序只改一处：`src/config.mjs` 的 `nav`。
+
 ## 站点内容
 
 - **首页**：工厂实拍首屏、行业跑马灯、四个数字滚动统计、“三件零件特写”展示、八道工序、
   15 个零件网格、五道质量关卡、四张工厂实拍、行业、时间线与联系入口。
+- **服务**：六项导航里的服务页——从一张图纸到一箱成品、工艺路线即服务、四个合作阶段
+  （打样、小批量、批量、装配交付）、质量摘要（链到能力页）与三个代表零件。
 - **制造能力**：八道自有工序（车削、铣削、自动车床、冲压、钣金与激光、工程塑料、磨削与表面、
-  装配检测），每道配图、四项规格与三条实证；设备、材料、公差表。
+  装配检测），每道配图、四项规格与三条实证；设备、材料、公差表；新增质量一节
+  （`#quality`），链到完整 `/quality/` 页面。
 - **产品 + 15 个零件详情页**：可按车削/铣削/齿轮/钣金/塑料筛选的目录；每个零件在
   `/parts/<slug>/` 与 `/zh/parts/<slug>/` 有独立页：大图、材料、工艺路线、公差、表面、交期、
   11 行规格表、五步工艺流程与三个相近零件。每张卡片都链到详情页。
@@ -220,7 +244,8 @@ python -m http.server 8101
 - **地图**：本地拼接的 OpenStreetMap 图片（首屏不请求第三方），带工厂红针、地址与坐标；
   只有点击“打开交互地图”才创建 OSM iframe，同时常驻 Google 地图、OSM、高德与导航链接。
 - **关于 / 质量**：公司故事、时间线、价值观、六项资质（ISO 9001:2015、RoHS、出口资质、专利、
-  商标、检测报告）、分工序产能表、团队照片、实验室仪器、随箱文件与六条 FAQ。
+  商标、检测报告）、分工序产能表、团队照片、实验室仪器、随箱文件与六条 FAQ。质量从能力页的
+  质量一节进入，不再单独占主导航项。
 
 ## 设计
 
@@ -253,17 +278,18 @@ python -m http.server 8101
 
 | 检查项 | 结果 |
 | --- | --- |
-| 页面数 | 48 个 HTML（英文 24 + 中文 24），sitemap 44 条 |
-| axe-core（浅色 + 暗色，WCAG 2.0/2.1/2.2 A + AA，1440 与 390） | 浅色 96 次 + 暗色 96 次页面/视口检测 — **0 违规**、**0 横向溢出** |
-| DOM 审计（360 / 768 / 1440 / 1920） | 192 次 — 无重复 id、每页一个 `h1`、标题层级不跳级、图片均有 `alt`、**0 横向溢出** |
-| 内部链接 / 图片 | 1,806 条链接 + 288 张图片 — **0 断链**，锚点全部可解析 |
-| JSON-LD | 86 个块 — **0 解析错误**（30 个 Product、42 个 BreadcrumbList 等） |
-| Meta | 48 页 title / description / canonical / 双语 hreflang 齐全 |
-| 首页体积（本地冷加载，1440） | 6 个请求 · 首屏 301 KB · 加载 977 ms |
+| 页面数 | 50 个 HTML（英文 25 + 中文 25），sitemap 46 条 |
+| axe-core（浅色 + 暗色，WCAG 2.0/2.1/2.2 A + AA，1440 与 390） | 浅色 104 次 + 暗色 104 次页面/视口检测（含移动菜单展开态）— **0 违规**、**0 横向溢出** |
+| DOM 审计（360 / 768 / 1440 / 1920） | 200 次 — 无重复 id、每页一个 `h1`、标题层级不跳级、图片均有 `alt`、**0 横向溢出** |
+| 内部链接 / 图片 | 1,890 条链接 + 296 张图片 — **0 断链**，锚点全部可解析 |
+| JSON-LD | 90 个块 — **0 解析错误**（30 个 Product、44 个 BreadcrumbList、2 个 Service 等） |
+| Meta | 50 页 title / description / canonical / 双语 hreflang 齐全 |
+| 首页体积（本地冷加载，1440） | 6 个请求 · 传输 309 KB · 加载 151 ms |
 | 询价表单 | 无 JS 时原生 POST 可用；AJAX 成功显示确认并跳转，接口被拦时回退邮件草稿——两条路径均已实测，0 脚本错误 |
 | 地图 | 点击前 0 个 iframe，点击后 1 个，`aria-expanded` 正确翻转 |
 | 减弱动效 | 无 `html.motion`，内容 `opacity: 1`，无 `translate` |
 | 配色模式 | 首屏跟随系统；页头按钮切换并写入 `xyj-theme`，刷新后保持；未锁定选择时跟随系统变化；无 JS 的深/浅页面都正确；`theme-color` 同步；360–1440 宽 0 脚本错误 |
+| 导航 | 1440 宽六项顺序正确；901 宽六项仍完整且页头三段不重叠；≤900 换成带标签的菜单按钮；无 JS 时菜单为静态整行列表、汉堡隐藏，六个入口与询价按钮均可读 |
 
 ## FormSubmit 一次性激活
 

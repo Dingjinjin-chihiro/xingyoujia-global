@@ -25,7 +25,7 @@ function hero(lang) {
         ? "数控车削、铣削、自动车床与冲压——从 1 件打样到百万件量产，一套工艺、一个厂区、一份可核对的检验报告。"
         : "CNC turning, milling, automatic lathing and stamping — from one prototype to a million pieces, under one roof, with an inspection report you can check."}</p>
       <div class="hero__acts">
-        ${btn(zh ? "查看制造能力" : "See our capabilities", href(lang, "capabilities"), "solid")}
+        ${btn(zh ? "查看制造服务" : "See our services", href(lang, "services"), "solid")}
         ${btn(zh ? "浏览零件目录" : "Browse the parts", href(lang, "products"), "ghost")}
       </div>
       <ul class="hero__badges">

@@ -235,8 +235,9 @@ html[data-theme="dark"] .theme-toggle .i-moon{display:none}
   .nav ul a{display:block;padding:16px 0;font-size:18px}
   .nav ul a::after{display:none}
   .nav__extra{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px}
-  html.no-js .nav{position:static;display:flex;border-top:1px solid var(--line);box-shadow:none}
-  html.no-js .head__in{height:auto;flex-wrap:wrap;padding-block:14px}
+  html.no-js .nav{position:static;display:flex;margin-left:0;width:100%;padding:10px 0 18px;border-top:1px solid var(--line);box-shadow:none}
+  html.no-js .burger{display:none}
+  html.no-js .head__in{height:auto;flex-wrap:wrap;padding-block:14px 0}
 }
 
 /* ---------- hero ---------- */
@@ -420,6 +421,17 @@ html.motion .marquee__track{animation:marquee 52s linear infinite}
   .times__in{grid-template-columns:1fr}
   .timeline li{grid-template-columns:1fr;gap:6px}
 }
+
+/* ---------- services ---------- */
+.svc{padding-block:var(--sec-y);border-top:1px solid var(--line)}
+.svc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.svc-card{background:var(--paper);padding:22px 20px 24px;display:flex;flex-direction:column;gap:9px}
+.svc-card p.svc-card__n{font-family:var(--font-mono);font-size:10.5px;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;color:var(--red-text);flex:none}
+.svc-card h3{font-size:1.12rem;letter-spacing:-.02em}
+.svc-card p:not(.svc-card__n){font-size:13.5px;line-height:1.6;color:var(--muted);flex:1}
+.svc-card .link-more{margin-top:4px}
+@media (max-width:1000px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.svc-grid{grid-template-columns:1fr}}
 
 /* ---------- CTA ---------- */
 .cta{background:var(--band);color:var(--on-band);padding-block:clamp(48px,7vw,96px);position:relative;overflow:hidden}
