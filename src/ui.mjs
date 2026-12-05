@@ -10,7 +10,7 @@ export const altHref = (lang, key) => href(other(lang), key);
 export const partHref = (lang, slug) => (lang === "zh" ? "/zh/parts/" : "/parts/") + slug + "/";
 // Asset versions: bump both numbers whenever main.css or main.js change, so a cached
 // copy of one file never pairs with an older copy of the other.
-export const V = { css: "2", js: "2" };
+export const V = { css: "3", js: "3" };
 
 const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -36,7 +36,7 @@ export function head({ lang, key, title, desc, jsonld, robots, path, alt }) {
 <html lang="${lc}" class="no-js">
 <head>
 <meta charset="utf-8">
-<script>var d=document.documentElement;d.classList.remove("no-js");d.classList.add("js");try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("motion")}}catch(e){}</script>
+<script>var d=document.documentElement;d.classList.remove("no-js");d.classList.add("js");try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("motion")}}catch(e){};try{var t=localStorage.getItem("xyj-theme");if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}d.setAttribute("data-theme",t)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
@@ -54,7 +54,8 @@ ${robots === "noindex" ? '<meta name="robots" content="noindex,follow">' : ""}
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="${img}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f6f3ec">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14120f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -91,6 +92,10 @@ export function header(lang, key) {
       </div>
     </nav>
     <div class="head__act">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="${L("Dark mode", "深色模式")}">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
       <a class="lang lang--desk" href="${key === "404" ? href(other(lang)) : altHref(lang, key)}" hreflang="${lang === "zh" ? "en" : "zh-CN"}">${L("中文", "EN")}</a>
       <a class="btn btn--sm btn--solid head__quote" href="${href(lang, "contact")}#quote"><span>${L("Get a quote", "获取报价")}</span></a>
       <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" data-burger>

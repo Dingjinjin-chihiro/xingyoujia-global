@@ -15,8 +15,8 @@ JavaScript disabled.
 | --- | --- |
 | Generator | `build.mjs` + ES modules in `src/`, zero dependencies |
 | Markup | semantic HTML5, one `<h1>` per page, `<main id="main">`, skip link |
-| CSS | one hand-written file, 57 KB, custom properties, no framework |
-| JS | one 12.5 KB file of progressive enhancement (`assets/js/main.js`) |
+| CSS | one hand-written file, 58.5 KB, custom properties, no framework |
+| JS | one 14.2 KB file of progressive enhancement (`assets/js/main.js`) |
 | Fonts | self-hosted variable Manrope + Inter (woff2, 172 KB total), system CJK fallbacks |
 | Images | 40 WebP files, 2.8 MB total, intrinsic `width`/`height`, lazy below the fold |
 | Output | 48 HTML files: 7 pages × 2 languages, 15 part pages × 2, thank-you × 2, 404 × 2 — plus `sitemap.xml` (44 URLs), `robots.txt`, `.nojekyll` |
@@ -42,7 +42,7 @@ src/ui.mjs                page shell, header, footer, cards, tables, CTA band, J
 src/pages/*.mjs           one module per page (home, capabilities, products, part, industries,
                           quality, about, contact, thanks, notfound)
 assets/css/main.css       design system + layout + motion layer
-assets/js/main.js         header, reveal, counters, filters, parallax, map loader, AJAX form
+assets/js/main.js         header, theme, reveal, counters, filters, parallax, map loader, form
 assets/img, assets/fonts  photography, stitched map, self-hosted fonts
 ```
 
@@ -93,12 +93,32 @@ Motion is progressive enhancement only (`html.motion` is set by an inline script
 - an interactive map that loads nothing third-party until asked
 - everything degrades to a static, fully readable page without JS or with reduced motion
 
+### Dark mode
+
+The site follows the operating system by default and can be pinned with the sun/moon button in
+the header. The choice is stored in `localStorage` as `xyj-theme`; the inline script in
+`<head>` applies it before first paint, so there is no white flash, and an OS-level change is
+followed live while no choice is pinned. With JavaScript off, a `prefers-color-scheme` media
+query still gives the correct dark page.
+
+The implementation is deliberately dependency-free and owned entirely by this repository: one
+light token block, two copies of one dark token block (`[data-theme="dark"]` plus the no-JS
+media-query fallback), roughly 60 lines of JS, and two `theme-color` metas that the script
+repaints. Nothing is fetched from a CDN and there is no theme library to maintain; to retune the
+dark palette, edit the tokens at the top of `assets/css/main.css`.
+
+`<html data-theme>` drives everything. The dark bands (`.process`, `.cta`, `.foot`) use
+`--band` so they stay dark in both themes; product photography sits on a warm `--plate` with
+`mix-blend-mode: multiply`; the stitched map poster takes a `--map-filter` that dims it at
+night. The interactive OSM iframe and FormSubmit are the only third-party calls on the site —
+both optional, both swappable in `src/config.mjs` without touching the theme layer.
+
 ## Verification (this build)
 
 | Check | Result |
 | --- | --- |
 | Pages | 48 HTML (24 EN + 24 ZH), 44 sitemap URLs |
-| axe-core, WCAG 2.0/2.1/2.2 A + AA at 1440 & 390 | 96 page/viewport runs — **0 violations** |
+| axe-core, light + dark, WCAG 2.0/2.1/2.2 A + AA at 1440 & 390 | 96 light + 96 dark page/viewport runs — **0 violations**, **0 horizontal overflow** |
 | DOM audit at 360 / 768 / 1440 / 1920 | 192 runs — no duplicate ids, one `h1` per page, no skipped heading level, no image without `alt`, **0 horizontal overflow** |
 | Internal links / images | 1,806 links + 288 images — **0 broken**, every `#anchor` resolves |
 | JSON-LD | 86 blocks — **0 parse errors** (30 × Product, 42 × BreadcrumbList, Organization, WebSite, ItemList, FAQPage, AboutPage, ContactPage, WebPage) |
@@ -107,6 +127,7 @@ Motion is progressive enhancement only (`html.motion` is set by an inline script
 | Enquiry form | markup posts natively to FormSubmit; AJAX success path shows confirmation and redirects, blocked endpoint falls back to a mail draft — both tested with a mocked endpoint, 0 page errors |
 | Map | 0 iframes before click → 1 after, `aria-expanded` flips, OSM URL correct |
 | Reduced motion | `html.motion` absent, content at `opacity: 1`, no `translate` |
+| Colour theme | OS default on first load; header toggle persists through reload (`xyj-theme`); an OS change is followed only while no choice is pinned; no-JS dark and light pages correct; `theme-color` repainted; 0 page errors at 360–1440 |
 
 Reproduce:
 
@@ -117,6 +138,9 @@ node _new-links.mjs   # links, anchors, JSON-LD, meta
 node _r14-dom.mjs     # structure + overflow at 4 widths
 node _r14-form.mjs    # form success/failure paths, no-JS markup, ?part= prefill
 node _r14-shot.mjs    # 18 screenshots (desktop + 390) into C:/PROJ/_tmp/r14/
+node _r15-axe.mjs     # axe over 48 pages × 2 viewports in dark mode
+node _r15-axe-light.mjs # same sweep in light mode
+node _r15-theme.mjs   # toggle, persistence, no-JS, theme-color, header widths
 ```
 
 ## FormSubmit — one-time activation
@@ -130,7 +154,7 @@ so no enquiry is lost. The recipient and the thank-you URLs live in `src/config.
 ## Accessibility notes
 
 Skip link, visible focus rings, 44 px touch targets on primary controls, `aria-expanded` on the
-menu button and map loader, `aria-pressed` on filters with an `aria-live` result count, focusable
+menu button and map loader, `aria-pressed` on filters and the theme toggle, an `aria-live` result count, focusable
 scrollable tables and spec tables (`role="region"`), real `<label>` elements, `<details>` for
 specifications and FAQs, decorative images with empty `alt`, and colour pairs checked at small
 sizes — the accent has separate tokens for graphics, button fills and small text.
@@ -158,8 +182,8 @@ Live: https://dingjinjin-chihiro.github.io/xingyoujia-global/ — the canonical 
 ## 技术构成
 
 - 生成器：`build.mjs` + `src/` 下的 ES 模块，零依赖
-- 样式：单个手写 `main.css`（57 KB），自定义属性，无框架
-- 脚本：单个 `main.js`（12.5 KB），只做渐进增强
+- 样式：单个手写 `main.css`（58.5 KB），自定义属性，无框架
+- 脚本：单个 `main.js`（14.2 KB），只做渐进增强
 - 字体：自托管可变字体 Manrope + Inter（woff2，共 172 KB），中文回退系统字体
 - 图片：40 张 WebP，共 2.8 MB，全部带 `width`/`height`，首屏以下懒加载
 - 产物：48 个 HTML（7 页 × 2 语言 + 15 个零件页 × 2 + 2 个感谢页 + 2 个 404），外加
@@ -209,12 +233,28 @@ python -m http.server 8101
 数字滚动（±0.02 保留小数）、CSS 跑马灯、跨文档视图过渡、磁吸按钮（`--mx`/`--my`，限幅 5 px）、
 卡片聚光（仅 `hover: hover` + `pointer: fine`）、按需加载的地图；关 JS 或减弱动效时完全静态。
 
+## 暗色模式
+
+默认跟随系统，可用页头的太阳/月亮按钮锁定；选择写入 `localStorage` 的 `xyj-theme`，
+`<head>` 内联脚本在首次绘制前应用，所以不会闪白；未锁定选择时，系统切换会实时跟随。
+关闭 JavaScript 时，`prefers-color-scheme` 媒体查询仍给出正确的暗色页面。
+
+实现刻意不依赖任何库，全部由本仓库掌握：一份浅色 token、两份相同的暗色 token
+（`[data-theme="dark"]` 与无 JS 的媒体查询回退）、约 60 行 JS，以及由脚本重绘的两个
+`theme-color`。不从 CDN 取任何东西，也没有主题库需要跟进；要调整暗色调，只改
+`assets/css/main.css` 顶部的 token。
+
+`<html data-theme>` 驱动全部配色。深色带（`.process`、`.cta`、`.foot`）使用
+`--band`，两种主题下都保持深色；产品图放在暖色 `--plate` 上并保留
+`mix-blend-mode: multiply`；拼接地图海报用 `--map-filter` 在夜间压暗。站内仅有的第三方调用是
+交互地图 iframe 与 FormSubmit，两者都可选，且都能在 `src/config.mjs` 里替换，不影响主题层。
+
 ## 本轮验证
 
 | 检查项 | 结果 |
 | --- | --- |
 | 页面数 | 48 个 HTML（英文 24 + 中文 24），sitemap 44 条 |
-| axe-core（WCAG 2.0/2.1/2.2 A + AA，1440 与 390） | 96 次页面/视口检测 — **0 违规** |
+| axe-core（浅色 + 暗色，WCAG 2.0/2.1/2.2 A + AA，1440 与 390） | 浅色 96 次 + 暗色 96 次页面/视口检测 — **0 违规**、**0 横向溢出** |
 | DOM 审计（360 / 768 / 1440 / 1920） | 192 次 — 无重复 id、每页一个 `h1`、标题层级不跳级、图片均有 `alt`、**0 横向溢出** |
 | 内部链接 / 图片 | 1,806 条链接 + 288 张图片 — **0 断链**，锚点全部可解析 |
 | JSON-LD | 86 个块 — **0 解析错误**（30 个 Product、42 个 BreadcrumbList 等） |
@@ -223,6 +263,7 @@ python -m http.server 8101
 | 询价表单 | 无 JS 时原生 POST 可用；AJAX 成功显示确认并跳转，接口被拦时回退邮件草稿——两条路径均已实测，0 脚本错误 |
 | 地图 | 点击前 0 个 iframe，点击后 1 个，`aria-expanded` 正确翻转 |
 | 减弱动效 | 无 `html.motion`，内容 `opacity: 1`，无 `translate` |
+| 配色模式 | 首屏跟随系统；页头按钮切换并写入 `xyj-theme`，刷新后保持；未锁定选择时跟随系统变化；无 JS 的深/浅页面都正确；`theme-color` 同步；360–1440 宽 0 脚本错误 |
 
 ## FormSubmit 一次性激活
 

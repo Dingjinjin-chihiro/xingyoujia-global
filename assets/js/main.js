@@ -8,6 +8,50 @@
   var isZh = (root.lang || "").indexOf("zh") === 0;
   var T = function (en, zh) { return isZh ? zh : en; };
 
+  /* ---------- colour theme: stored choice, system default, no flash ---------- */
+  var THEME_KEY = "xyj-theme";
+  var themeBtn = doc.querySelector("[data-theme-toggle]");
+  var darkMQ = window.matchMedia("(prefers-color-scheme: dark)");
+  var storedTheme = function () {
+    try {
+      var v = localStorage.getItem(THEME_KEY);
+      return v === "dark" || v === "light" ? v : null;
+    } catch (e) { return null; }
+  };
+  var paintMeta = function () {
+    var paper = getComputedStyle(root).getPropertyValue("--paper").trim();
+    if (!paper) return;
+    Array.prototype.forEach.call(doc.querySelectorAll('meta[name="theme-color"]'), function (m) {
+      m.removeAttribute("media");
+      m.setAttribute("content", paper);
+    });
+  };
+  var applyTheme = function (theme, persist) {
+    root.setAttribute("data-theme", theme);
+    if (persist) { try { localStorage.setItem(THEME_KEY, theme); } catch (e) {} }
+    if (themeBtn) {
+      themeBtn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+    }
+    paintMeta();
+  };
+  if (themeBtn) {
+    root.classList.add("theme-ready");
+    applyTheme(root.getAttribute("data-theme") || (darkMQ.matches ? "dark" : "light"), false);
+    themeBtn.addEventListener("click", function () {
+      applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true);
+    });
+    var onSystemTheme = function (e) {
+      if (!storedTheme()) applyTheme(e.matches ? "dark" : "light", false);
+    };
+    if (darkMQ.addEventListener) darkMQ.addEventListener("change", onSystemTheme);
+    else if (darkMQ.addListener) darkMQ.addListener(onSystemTheme);
+    window.addEventListener("storage", function (e) {
+      if (e.key === THEME_KEY && (e.newValue === "dark" || e.newValue === "light")) {
+        applyTheme(e.newValue, false);
+      }
+    });
+  }
+
   /* ---------- header ---------- */
   var head = doc.querySelector("[data-head]");
   var burger = doc.querySelector("[data-burger]");

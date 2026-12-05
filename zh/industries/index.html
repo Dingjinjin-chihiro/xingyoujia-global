@@ -2,7 +2,7 @@
 <html lang="zh-CN" class="no-js">
 <head>
 <meta charset="utf-8">
-<script>var d=document.documentElement;d.classList.remove("no-js");d.classList.add("js");try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("motion")}}catch(e){}</script>
+<script>var d=document.documentElement;d.classList.remove("no-js");d.classList.add("js");try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("motion")}}catch(e){};try{var t=localStorage.getItem("xyj-theme");if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}d.setAttribute("data-theme",t)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>服务行业 — 汽车、医疗、自动化、机器人 | 兴友佳</title>
 <meta name="description" content="为汽车、医疗器械、工业自动化、机器人、航空航天与家用电器提供精密五金件：公差、表面处理与文件体系按各行业的审核要求匹配。">
@@ -20,11 +20,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://dingjinjin-chihiro.github.io/xingyoujia-global/assets/img/factory-hero.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f6f3ec">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14120f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/main.css?v=2">
+<link rel="stylesheet" href="../../assets/css/main.css?v=3">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -62,6 +63,10 @@
       </div>
     </nav>
     <div class="head__act">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="深色模式">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
       <a class="lang lang--desk" href="../../industries/" hreflang="en">EN</a>
       <a class="btn btn--sm btn--solid head__quote" href="../../zh/contact/#quote"><span>获取报价</span></a>
       <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" data-burger>
@@ -214,6 +219,6 @@
     </div>
   </div>
   <div class="foot__mark" aria-hidden="true"></div>
-</footer><script src="../../assets/js/main.js?v=2" defer></script>
+</footer><script src="../../assets/js/main.js?v=3" defer></script>
 </body>
 </html>

@@ -18,7 +18,7 @@ export function body(lang) {
   ];
   return `<section class="thanks">
   <div class="shell">
-    ${eyebrow(L(lang, "已发送", "Sent"))}
+    ${eyebrow(L(lang, "Sent", "已发送"))}
     <h1>${L(lang, "The drawing is with us.", "图纸已经到我们这边了。")}</h1>
     <p class="phero__lead">${L(
       lang,

@@ -109,7 +109,7 @@ function mapBlock(lang) {
   const links = [
     ["Google Maps", m.google],
     ["OpenStreetMap", m.osm],
-    [L(lang, "高德地图", "Amap"), m.amap],
+    [L(lang, "Amap", "高德地图"), m.amap],
     [L(lang, "Directions from Shenzhen airport", "从深圳机场导航"), m.directions]
   ];
   return `<section class="map" id="map">
