@@ -184,7 +184,7 @@ Live: https://www.fengjing-tech.com/ (GitHub Pages fallback:
 https://dingjinjin-chihiro.github.io/xingyoujia-global/). The canonical host is
 `www.fengjing-tech.com`.
 
-DNS at Aliyun (do not touch the existing MX records for `xingyoujia.cn`):
+DNS at Aliyun (do not touch the existing MX records for `fengjing-tech.com`):
 
 | Host | Type | Value |
 | --- | --- | --- |
@@ -319,7 +319,7 @@ git push origin main     # GitHub Pages 从仓库根目录构建
 线上：https://www.fengjing-tech.com/ （GitHub Pages 备用地址：
 https://dingjinjin-chihiro.github.io/xingyoujia-global/）。canonical 使用 `www.fengjing-tech.com`。
 
-阿里云 DNS 需要添加（不要动 `xingyoujia.cn` 现有的 MX 记录）：
+阿里云 DNS 需要添加（不要动 `fengjing-tech.com` 现有的 MX 记录）：
 
 | 主机记录 | 类型 | 记录值 |
 | --- | --- | --- |
