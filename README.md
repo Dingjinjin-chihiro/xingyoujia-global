@@ -166,7 +166,7 @@ node _r15-theme.mjs      # toggle, persistence, no-JS, theme-color, header width
 
 ## FormSubmit — one-time activation
 
-The form posts to `https://formsubmit.co/sales@fengjing-tech.com`. FormSubmit sends a **one-time
+The form posts to `https://formsubmit.co/miki.cao@fengjing-tech.com`. FormSubmit sends a **one-time
 activation email** to that address on the first submission; the address must be confirmed once,
 after which every enquiry arrives as a table-formatted email. Until it is confirmed, the AJAX
 call fails and the visitor gets the mail-draft fallback plus the direct address and WhatsApp link,
@@ -319,7 +319,7 @@ python -m http.server 8101
 
 ## FormSubmit 一次性激活
 
-表单提交到 `https://formsubmit.co/sales@fengjing-tech.com`。第一次提交时 FormSubmit 会向该邮箱发一封
+表单提交到 `https://formsubmit.co/miki.cao@fengjing-tech.com`。第一次提交时 FormSubmit 会向该邮箱发一封
 **激活邮件**，确认一次之后所有询盘都会以表格形式发到邮箱。未确认前 AJAX 会失败，访客会看到
 “已改用邮件客户端”的提示，并保留直邮地址与 WhatsApp 链接，询盘不会丢。收件地址与感谢页地址在
 `src/config.mjs` 的 `form` 里。
