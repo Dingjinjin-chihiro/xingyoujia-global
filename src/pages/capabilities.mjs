@@ -190,7 +190,6 @@ export function body(lang) {
     <ul class="ticks" data-reveal data-delay="1">
       <li>${L(lang, "ISO 9001:2015 quality system, certified since 2015", "ISO 9001:2015 质量体系，2015 年起认证")}</li>
       <li>${L(lang, "Eight instruments in-house: alloy grade, plating thickness, hardness, roughness", "自有八台检测仪器：合金牌号、镀层厚度、硬度、粗糙度")}</li>
-      <li>${L(lang, "FAI report and dimensional record on every first run", "每次首件附 FAI 报告与尺寸记录")}</li>
       <li>${L(lang, "Material certificates and RoHS declarations on request", "可按需提供材质证明与 RoHS 声明")}</li>
     </ul>
   </div>
