@@ -68,7 +68,7 @@ order once, in `src/config.mjs` (`nav`).
 
 - **Home** — hero with factory photograph, industry marquee, four count-up statistics, a
   "three parts, close up" showcase of real components, eight processes, the 15-part grid,
-  the five quality gates, a four-photo factory strip, industries, timeline and a contact block.
+  the five quality gates, a four-photo factory strip, industries and a contact block.
 - **Services** — the six-item navigation's service page: one drawing to a boxed lot, the route as
   the service, four engagement stages (prototype, low volume, volume, assembly & fulfilment), a
   quality summary linked to Capabilities and three representative parts.
@@ -87,10 +87,10 @@ order once, in `src/config.mjs` (`nav`).
 - **Map** — a locally stitched OpenStreetMap image (no third-party request on load) with the
   factory pin, address and coordinates; the interactive OSM iframe is only created when the
   visitor presses "Open interactive map". Links to Google Maps, OSM and Amap are always present.
-- **About / Quality** — story, timeline, values, six qualifications (ISO 9001:2015, RoHS,
-  export licence, patents, trademarks, SGS-style test reports), capacity table by process,
-  team photographs, lab instruments, document list and six FAQs. Quality is linked from the
-  Capabilities section rather than being a separate top-level nav item.
+- **About / Quality** — story, factory gallery, values, two qualifications (ISO 9001:2015,
+  SGS / mill certificates), capacity table by process, lab instruments, document list and six
+  FAQs. Quality is linked from the Capabilities section rather than being a separate top-level
+  nav item.
 
 ## Design
 

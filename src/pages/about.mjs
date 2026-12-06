@@ -27,7 +27,7 @@ function quals(lang) {
   return `<section class="quals">
   <div class="shell">
     ${secHead(lang, {
-      num: "04",
+      num: "03",
       eyebrow: L(lang, "Export & compliance", "出口与合规"),
       title: L(lang, "The paperwork buyers actually ask for.", "买家真正会要的那几份文件。"),
       lead: L(
@@ -51,7 +51,7 @@ function tcaps(lang) {
   return `<section class="capacity">
   <div class="shell capacity__in">
     <div class="capacity__head" data-reveal>
-      ${eyebrow(L(lang, "Capacity", "产能"), "05")}
+      ${eyebrow(L(lang, "Capacity", "产能"), "04")}
       <h2>${L(lang, "What the floor can absorb this month.", "这个月车间能吃下多少。")}</h2>
       <p class="lead">${L(
         lang,
@@ -139,7 +139,7 @@ export function body(lang) {
     `<section class="values">
   <div class="shell values__in">
     <div class="values__head" data-reveal>
-      ${eyebrow(L(lang, "How we work", "工作方式"), "03")}
+      ${eyebrow(L(lang, "How we work", "工作方式"), "02")}
       <h2>${L(lang, "Three habits worth more than a slogan.", "三件比口号更值钱的习惯。")}</h2>
     </div>
     <ol class="values__list">
