@@ -5,7 +5,7 @@ import { site } from "../config.mjs";
 export const key = "quality";
 export const meta = {
   en: {
-    title: "Quality — ISO 9001:2015, inspection reports, RoHS | Fengjing Tech",
+    title: "Quality — ISO 9001:2015, inspection reports, RoHS | FandJ Technology",
     desc: "How parts are checked: incoming material analysis, first-article inspection, in-process gauging, AQL final inspection and a report in every box. Instruments, documents and what we do not claim."
   },
   zh: {

@@ -5,7 +5,7 @@ import { pick, href, pageHero, quoteBand, productCard, arrow } from "../ui.mjs";
 export const key = "products";
 export const meta = {
   en: {
-    title: "Parts catalogue — pulleys, gears, knobs, housings, shafts | Fengjing Tech",
+    title: "Parts catalogue — pulleys, gears, knobs, housings, shafts | FandJ Technology",
     desc: "Fifteen representative parts with material, process, tolerance and finish: aluminium pulleys, bronze worm gears, knobs, milled housings, copper contact pins, welded brackets and moulded plastics. Custom to drawing."
   },
   zh: {

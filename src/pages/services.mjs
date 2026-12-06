@@ -5,7 +5,7 @@ import { pick, href, btn, secHead, pageHero, quoteBand, eyebrow, arrow, productC
 export const key = "services";
 export const meta = {
   en: {
-    title: "Manufacturing services — prototype to production | Fengjing Tech",
+    title: "Manufacturing services — prototype to production | FandJ Technology",
     desc: "CNC machining, stamping, sheet metal, machined plastics, finishing and assembly from one factory in Dongguan. Prototypes from one piece, production to a million, with first-article reports and export paperwork."
   },
   zh: {
@@ -187,7 +187,7 @@ export function jsonld(lang) {
       ),
       provider: {
         "@type": "Organization",
-        name: L(lang, "Dongguan Xingyoujia Hardware Technology Co., Ltd.", "东莞市兴友佳五金科技有限公司"),
+        name: pick(site.legal, lang),
         url: "https://www.fengjing-tech.com"
       },
       areaServed: ["Europe", "North America", "Southeast Asia"],

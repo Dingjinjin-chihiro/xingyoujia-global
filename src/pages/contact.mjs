@@ -4,7 +4,7 @@ import { href, pageHero, eyebrow, arrow, pick, secHead } from "../ui.mjs";
 export const key = "contact";
 export const meta = {
   en: {
-    title: "Contact — request a quote from Fengjing Tech | Dongguan, China",
+    title: "Contact — request a quote from FandJ Technology | Dongguan, China",
     desc: "Send a drawing and a quantity for a quote within one working day. Email ceolu@xingyoujia.cn, call or WhatsApp +86 139 2280 5209, or use the enquiry form. Fenggang, Dongguan, Guangdong."
   },
   zh: {
@@ -124,7 +124,7 @@ function mapBlock(lang) {
         "凤岗在深圳与东莞之间，距宝安机场约 40 分钟，到香港一小时。来访可以直接看到做自己零件的设备。"
       )
     })}
-    <div class="map__box" data-map data-src="${m.embed}" data-title="${L(lang, "Map of Fenggang, Dongguan with the Fengjing Tech factory marked", "凤岗地图，标注" + site.name.zh + "工厂位置")}">
+    <div class="map__box" data-map data-src="${m.embed}" data-title="${L(lang, "Map of Fenggang, Dongguan with the FandJ Technology factory marked", "凤岗地图，标注" + site.name.zh + "工厂位置")}">
       <div class="map__canvas">
         <img class="map__img" src="/assets/img/${m.image}" alt="${L(lang, "Map of the Fenggang area of Dongguan with the factory plotted", "东莞凤岗一带地图，已标出工厂位置")}" width="1024" height="768" loading="lazy" decoding="async">
         <span class="map__pin" aria-hidden="true"></span>

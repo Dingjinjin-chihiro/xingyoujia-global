@@ -4,7 +4,7 @@ import { href, btn, eyebrow } from "../ui.mjs";
 
 export const key = "thank-you";
 export const meta = {
-  en: { title: "Enquiry sent — Fengjing Tech", desc: "Your enquiry reached the factory. We reply within one working day, usually sooner." },
+  en: { title: "Enquiry sent — FandJ Technology", desc: "Your enquiry reached the factory. We reply within one working day, usually sooner." },
   zh: { title: "询价已收到 — " + site.name.zh, desc: "你的询价已到工厂。我们在一个工作日内回复，通常更快。" }
 };
 

@@ -5,8 +5,8 @@ import { pick, href, pageHero, quoteBand, statBand, timeline, arrow, eyebrow, se
 export const key = "about";
 export const meta = {
   en: {
-    title: "About — a family hardware factory in Dongguan since 1999 | Fengjing Tech",
-    desc: "From a handful of lathes in 1999 to 100+ machines in 4,500 m²: how Fengjing Tech grew, who runs it now, and the three habits behind repeatable parts."
+    title: "About — a family hardware factory in Dongguan since 1999 | FandJ Technology",
+    desc: "From a handful of lathes in 1999 to 100+ machines in 4,500 m²: how FandJ Technology grew, who runs it now, and the three habits behind repeatable parts."
   },
   zh: {
     title: "关于我们 — 1999 年起的东莞家族五金厂 | " + site.name.zh,
@@ -145,7 +145,7 @@ export function body(lang) {
       </ul>
     </div>
     <figure class="story__fig" data-reveal data-delay="1">
-      <img src="/assets/img/lathe-workshop.webp" alt="${L(lang, "CNC lathes in a row at the Fengjing Tech workshop", site.name.zh + "车间里成排的数控车床")}" width="1536" height="1100" loading="lazy" decoding="async">
+      <img src="/assets/img/lathe-workshop.webp" alt="${L(lang, "CNC lathes in a row at the FandJ Technology workshop", site.name.zh + "车间里成排的数控车床")}" width="1536" height="1100" loading="lazy" decoding="async">
       <figcaption>${L(lang, "Fenggang, Dongguan — 4,500 m² under one roof.", "东莞凤岗 — 4,500 m² 单一厂区。")}</figcaption>
     </figure>
   </div>
@@ -212,7 +212,7 @@ export function jsonld(lang) {
     {
       "@context": "https://schema.org",
       "@type": "AboutPage",
-      name: L(lang, "About Fengjing Tech", "关于" + site.name.zh),
+      name: L(lang, "About FandJ Technology", "关于" + site.name.zh),
       mainEntity: { "@id": site.url + "/#org" }
     }
   ];

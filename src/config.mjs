@@ -1,13 +1,13 @@
 // Site-wide constants. Edit here, then run `node build.mjs`.
-const brandZh = "峰景科技";
+const brandZh = "峰井科技";
 
 export const site = {
-  word: "FENGJING TECH",
-  name: { en: "Fengjing Tech", zh: brandZh },
+  word: "FANDJ TECH",
+  name: { en: "FandJ Technology", zh: brandZh },
   descriptor: { en: "Precision Hardware", zh: brandZh + " · 精密五金" },
   legal: {
-    en: "Dongguan Xingyoujia Hardware Technology Co., Ltd.",
-    zh: "东莞市兴友佳五金科技有限公司"
+    en: "Shenzhen FandJ Technology Co., Ltd.",
+    zh: "深圳市峰井科技有限公司"
   },
   ogImage: "https://www.fengjing-tech.com/assets/img/factory-hero.webp",
   url: "https://www.fengjing-tech.com",
@@ -27,7 +27,7 @@ export const site = {
     embed: "https://www.openstreetmap.org/export/embed.html?bbox=113.98%2C22.63%2C114.32%2C22.86&layer=mapnik&marker=22.7449%2C114.1477",
     osm: "https://www.openstreetmap.org/?mlat=22.7449&mlon=114.1477#map=14/22.7449/114.1477",
     google: "https://www.google.com/maps/search/?api=1&query=22.7449,114.1477",
-    amap: "https://uri.amap.com/marker?position=114.1477,22.7449&name=%E5%B3%B0%E6%99%AF%E7%A7%91%E6%8A%80",
+    amap: "https://uri.amap.com/marker?position=114.1477,22.7449&name=%E5%B3%B0%E4%BA%95%E7%A7%91%E6%8A%80",
     directions: "https://www.google.com/maps/dir/?api=1&destination=22.7449,114.1477"
   },
   contact: {

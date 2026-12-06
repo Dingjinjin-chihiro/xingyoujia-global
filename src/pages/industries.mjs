@@ -5,7 +5,7 @@ import { pick, href, pageHero, quoteBand, arrow } from "../ui.mjs";
 export const key = "industries";
 export const meta = {
   en: {
-    title: "Industries — automotive, medical, automation, robotics | Fengjing Tech",
+    title: "Industries — automotive, medical, automation, robotics | FandJ Technology",
     desc: "Precision hardware for automotive, medical devices, industrial automation, robotics, aerospace and home appliances: tolerances, finishing and documentation matched to each industry's audit."
   },
   zh: {
