@@ -236,7 +236,7 @@
         "",
         T("(Please attach the drawing to this email.)", "（图纸请作为附件添加到本邮件。）")
       ];
-      window.location.href = "mailto:ceolu@xingyoujia.cn?subject=" + encodeURIComponent(subject) +
+      window.location.href = "mailto:sales@fengjing-tech.com?subject=" + encodeURIComponent(subject) +
         "&body=" + encodeURIComponent(lines.join("\n"));
     };
 
@@ -271,7 +271,7 @@
         })
         .catch(function () {
           busy(false);
-          say(T("The direct send failed, so we opened your mail app instead. If nothing happens, email ceolu@xingyoujia.cn.", "直接发送失败，已改用邮件客户端。如果没有反应，请直接发到 ceolu@xingyoujia.cn。"), false);
+          say(T("The direct send failed, so we opened your mail app instead. If nothing happens, email sales@fengjing-tech.com.", "直接发送失败，已改用邮件客户端。如果没有反应，请直接发到 sales@fengjing-tech.com。"), false);
           mailtoFallback();
         });
     });

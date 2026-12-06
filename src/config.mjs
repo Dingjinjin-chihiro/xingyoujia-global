@@ -33,7 +33,7 @@ export const site = {
   contact: {
     phone: "+86 139 2280 5209",
     phoneHref: "+8613922805209",
-    email: "ceolu@xingyoujia.cn",
+    email: "sales@fengjing-tech.com",
     whatsapp: "+86 139 2280 5209",
     whatsappHref: "https://wa.me/8613922805209",
     address: {
