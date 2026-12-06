@@ -72,7 +72,7 @@ photography → five white rounded statistic cards overlapping the hero (15+ yea
 | --- | --- |
 | Client logo wall | Unverifiable logos on a real supplier's site is a credibility risk |
 | Testimonials | No attributable quotes exist; inventing them is worse than omitting |
-| "3000+ clients", "98% on-time" | Not measured; we publish only figures the factory can stand behind (1999, 4,500 m², 100+ machines, ±0.02 mm) |
+| "3000+ clients", "98% on-time" | Not measured; we publish only figures the factory can stand behind (2014, 4,500 m², 100+ machines, ±0.02 mm) |
 | Stock imagery of "engineers meeting" | The site uses only the factory's own photos and part shots |
 | Auto-playing hero carousel | WCAG 2.2.2 risk, and it hides two thirds of the content behind a timer |
 

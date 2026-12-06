@@ -47,7 +47,7 @@ export function body(lang) {
       "A part is never just a part: it carries the standards of the product it goes into. These are the industries we ship to, and what each of them asks of us.",
       "零件从来不只是一个零件，它承载着所装配产品的标准。这些是我们服务的行业，以及它们分别对我们的要求。"
     ),
-    meta: [L(lang, "Since 2003 exporting", "2003 年起出口"), L(lang, "EN / ZH documentation", "中英文文件"), "RoHS"]
+    meta: [L(lang, "EN / ZH documentation", "中英文文件"), "RoHS"]
   }) + blocks(lang) + quoteBand(lang, {
     title: L(lang, "Tell us what the part has to survive.", "告诉我零件要承受什么。"),
     text: L(

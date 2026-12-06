@@ -51,7 +51,7 @@ export const processes = [
     num: "03",
     title: p("Automatic Lathe", "自动车床"),
     sub: p("High-volume small parts, fast cycle times", "大批量小零件，短节拍"),
-    image: "gallery-2.webp",
+    image: "automatic-lathe.webp",
     lede: p(
       "26 cam and CNC automatic lathes for the parts you need by the million: pins, rivets, spacers, contacts. Dedicated cams and tooling keep cycle times low and unit prices predictable.",
       "26 台凸轮与数控自动车床，专攻百万级零件：销、铆钉、垫片、触点。专用凸轮与刀具让节拍更低、单价可预期。"
@@ -95,7 +95,7 @@ export const processes = [
     num: "05",
     title: p("Grinding & Finishing", "磨削与表面处理"),
     sub: p("Tight flats, fine surfaces, durable colours", "平面度、精细表面、耐久外观"),
-    image: "gallery-5.webp",
+    image: "finishing.webp",
     lede: p(
       "Precision grinding, drilling, tapping, polishing, anodising and plating — controlled as one route, so the cosmetic face is never damaged by a later operation.",
       "精磨、钻孔、攻牙、抛光、阳极氧化与电镀作为一条工艺路线统一控制，外观面不会被后道工序破坏。"
@@ -499,10 +499,9 @@ export const documents = [
 ];
 
 export const timeline = [
-  { year: "1999", title: p("Founded in Fenggang", "创立于凤岗"), text: p("A small turning shop opens with a handful of lathes, making hardware parts for local appliance makers.", "几台车床起家，为本地家电厂商加工五金件。") },
-  { year: "2003", title: p("Direct export", "直接出口"), text: p("Import/export licence granted; first OEM shipments leave for Europe and North America.", "取得进出口权，首批 OEM 订单发往欧美。") },
+  { year: "2014", title: p("Founded in Fenggang", "创立于凤岗"), text: p("The shop opens with a few lathes, making hardware parts for local appliance makers.", "几台车床起家，为本地家电厂商加工五金件。") },
   { year: "2015", title: p("ISO 9001:2015", "ISO 9001:2015"), text: p("Quality system upgraded to the 2015 standard, with in-house metrology and lot traceability.", "质量体系升级至 2015 版，建立自有计量与批次追溯。") },
-  { year: "Today", title: p("100+ machines, one roof", "百余台设备，一个厂区"), text: p("4,500 m² plant, 100+ colleagues and a second generation running the floor and the office.", "4,500 m² 厂区、100 多位同事，二代接手车间与业务。") }
+  { year: "Today", title: p("100+ machines, one roof", "百余台设备，一个厂区"), text: p("4,500 m² plant and 100+ colleagues turning, milling, stamping, finishing and inspecting under one roof.", "4,500 m² 厂区、100 多位同事，车、铣、冲压、表面处理与检测在同一屋檐下。") }
 ];
 
 export const faqs = [
@@ -682,7 +681,7 @@ for (const item of extraProducts) {
 productCats.push({ id: "sheet", label: CAT_LABEL.sheet });
 productCats.push({ id: "plastic", label: CAT_LABEL.plastic });
 
-/* ---------- capacity, qualifications, team, map ---------- */
+/* ---------- capacity, qualifications, map ---------- */
 export const capacity = [
   { process: p("CNC turning", "数控车削"), units: "48 lathes", monthly: "300,000 pcs" },
   { process: p("CNC milling", "数控铣削"), units: "38 centres", monthly: "150,000 pcs" },
@@ -698,24 +697,7 @@ export const capacity = [
 
 export const qualifications = [
   { code: "ISO 9001:2015", name: p("Quality management system", "质量管理体系"), note: p("Certified since 2015. Scope: design and manufacture of precision hardware parts.", "2015 年起认证。范围：精密五金零件的设计与制造。") },
-  { code: "RoHS", name: p("Restricted substances", "有害物质限制"), note: p("Declarations by shipment; plating and anodising suppliers audited annually.", "按批次出具声明；电镀与阳极供应商每年审核。") },
-  { code: "REACH", name: p("EU chemical compliance", "欧盟化学品合规"), note: p("SVHC statements on request for EU-bound orders.", "发往欧盟的订单可按需提供 SVHC 声明。") },
-  { code: "SGS / mill certs", name: p("Material verification", "材质验证"), note: p("Mill certificates per lot, alloy grade checked with an in-house analyser.", "每批附材质证明，厂内分析仪复核合金牌号。") },
-  { code: "CO / Form A / Form E", name: p("Origin documents", "原产地文件"), note: p("Issued through the local chamber for preferential-tariff markets.", "通过当地贸促会签发，适用于优惠关税市场。") },
-  { code: "Import / export licence", name: p("Direct export rights", "自营进出口权"), note: p("Direct export since 2003; FOB Shenzhen, Yantian and Shekou.", "2003 年起自营出口；FOB 深圳、盐田、蛇口。") }
-];
-
-export const team = [
-  { img: "gallery-2.webp", cap: p("The floor team on a company day out, 2016", "车间团队参加公司活动，2016"), text: p("Machinists, setters and inspectors — most have been here more than eight years.", "机床操作、调机与检验人员，多数在厂超过八年。") },
-  { img: "gallery-8.webp", cap: p("Twenty-six years of the same company sports day", "连续二十六年的公司运动会"), text: p("The second generation runs the floor and the office, but the shift leaders are the ones who train new hires.", "二代接手车间与业务，但带新人的仍是各班组长。") },
-  { img: "gallery-5.webp", cap: p("Monthly birthday table in the packing area", "包装区的月度生日会"), text: p("A small factory habit: cake once a month, and a reason to know each other's names.", "小厂的习惯：每月一次蛋糕，也是一个记住彼此名字的理由。") }
-];
-
-export const credentials = [
-  { k: "1999", v: p("Founded in Fenggang, Dongguan", "创立于东莞凤岗") },
-  { k: "2003", v: p("Direct export licence", "自营进出口权") },
-  { k: "2015", v: p("ISO 9001:2015 + in-house lab", "ISO 9001:2015 + 自有实验室") },
-  { k: "26", v: p("Countries shipped to", "出口国家 / 地区") }
+  { code: "SGS / mill certs", name: p("Material verification", "材质验证"), note: p("Mill certificates per lot, alloy grade checked with an in-house analyser.", "每批附材质证明，厂内分析仪复核合金牌号。") }
 ];
 
 export const mapSpot = {

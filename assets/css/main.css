@@ -304,10 +304,10 @@ html.motion .marquee__track{animation:marquee 52s linear infinite}
 .intro h2{font-size:clamp(2.2rem,4.2vw,3.6rem)}
 .intro__r p+p{margin-top:18px}
 .intro__r p{color:var(--ink-soft);max-width:58ch}
-.intro__facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:34px 0 0;border-top:1px solid var(--line);padding-top:20px}
+.intro__facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:34px 0 0;border-top:1px solid var(--line);padding-top:20px}
 .intro__facts b{display:block;font-family:var(--font-display);font-weight:600;font-size:22px;letter-spacing:-.02em}
 .intro__facts span{font-size:11px;font-family:var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-@media (max-width:860px){.intro__in{grid-template-columns:1fr}.intro__facts{grid-template-columns:1fr 1fr;gap:18px}}
+@media (max-width:860px){.intro__in{grid-template-columns:1fr}.intro__facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
 
 /* ---------- capabilities list ---------- */
 .caps{padding-block:var(--sec-y);border-top:1px solid var(--line)}
@@ -612,7 +612,7 @@ html.js .filters{display:flex}
 .story h2{font-size:clamp(1.9rem,3.6vw,3rem);margin-bottom:18px}
 .story__txt p+p{margin-top:14px}
 .story__txt p{color:var(--ink-soft);max-width:56ch}
-.story__facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px;border-top:1px solid var(--line);padding-top:18px}
+.story__facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px;border-top:1px solid var(--line);padding-top:18px}
 .story__facts b{display:block;font-family:var(--font-display);font-weight:600;font-size:18px}
 .story__facts span{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .story__fig{margin:0;position:sticky;top:calc(var(--head-h) + 24px)}
@@ -638,7 +638,7 @@ html.js .filters{display:flex}
   .story__fig{position:static;order:-1}
   .values__list{grid-template-columns:1fr}
 }
-@media (max-width:560px){.story__facts{grid-template-columns:1fr 1fr}.gal__grid{grid-template-columns:1fr}}
+@media (max-width:560px){.story__facts{grid-template-columns:repeat(3,minmax(0,1fr))}.gal__grid{grid-template-columns:1fr}}
 
 /* ---------- contact ---------- */
 .contact{padding-block:clamp(28px,4vw,52px) var(--sec-y)}
@@ -779,7 +779,7 @@ a.talk__v:hover{color:var(--red)}
 
 /* ---------- qualifications ---------- */
 .quals{padding-block:var(--sec-y);border-top:1px solid var(--line);background:var(--paper-2)}
-.quals__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.quals__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
 .quals__grid li{background:var(--paper);padding:clamp(20px,2.4vw,30px)}
 .quals__code{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--red-text);margin-bottom:10px}
 .quals__grid h3{font-size:1.12rem;letter-spacing:-.02em;margin-bottom:8px}
@@ -796,15 +796,6 @@ a.talk__v:hover{color:var(--red)}
 .capacity__tbl td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (max-width:900px){.capacity__in{grid-template-columns:1fr}.capacity__tbl{min-width:520px}}
 
-/* ---------- team ---------- */
-.team{padding-block:var(--sec-y);border-top:1px solid var(--line);background:var(--paper-2)}
-.team__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,30px)}
-.team__grid figure{margin:0}
-.team__grid img{width:100%;aspect-ratio:3/2;object-fit:cover;filter:saturate(.94);background:var(--paper-3)}
-.team__grid figcaption{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:9px 0 0}
-.team__grid p{font-size:14px;line-height:1.6;color:var(--ink-soft);margin-top:8px}
-@media (max-width:900px){.team__grid{grid-template-columns:1fr 1fr}.team__grid li:first-child{grid-column:1/-1}}
-@media (max-width:560px){.team__grid{grid-template-columns:1fr}}
 
 /* ---------- map ---------- */
 .map{padding-block:var(--sec-y);border-top:1px solid var(--line)}

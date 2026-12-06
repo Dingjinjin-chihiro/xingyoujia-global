@@ -5,11 +5,11 @@ export const key = "contact";
 export const meta = {
   en: {
     title: "Contact — request a quote from FandJ Technology | Dongguan, China",
-    desc: "Send a drawing and a quantity for a quote within one working day. Email " + site.contact.email + ", call or WhatsApp +86 139 2280 5209, or use the enquiry form. Fenggang, Dongguan, Guangdong."
+    desc: "Send a drawing and a quantity for a quote within one working day. Email " + site.contact.email + ", call or WhatsApp " + site.contact.phone + ", or use the enquiry form. Fenggang, Dongguan, Guangdong."
   },
   zh: {
     title: "联系我们 — " + site.name.zh + "报价咨询 | 中国东莞",
-    desc: "发图纸与数量，一个工作日内报价。邮箱 " + site.contact.email + "，电话/WhatsApp +86 139 2280 5209，或使用询价表单。广东省东莞市凤岗镇。"
+    desc: "发图纸与数量，一个工作日内报价。邮箱 " + site.contact.email + "，电话/WhatsApp " + site.contact.phone + "，或使用询价表单。广东省东莞市凤岗镇。"
   }
 };
 

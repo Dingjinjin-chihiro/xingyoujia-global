@@ -121,7 +121,7 @@ export function footer(lang) {
         <p class="foot__word">${lang === "zh" ? site.name.zh : site.word}</p>
         <p class="foot__tag">${L("The small parts that make big products work.", "让大产品成立的小零件。")}</p>
         <address>
-          ${esc(pick(c.address, lang))}<br>
+          ${lang === "zh" ? "" : "Our factory address: "}${esc(pick(c.address, lang))}<br>
           <a href="tel:${c.phoneHref}">${c.phone}</a> · <a href="mailto:${c.email}">${c.email}</a>
         </address>
       </div>

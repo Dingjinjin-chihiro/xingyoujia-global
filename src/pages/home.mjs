@@ -1,16 +1,16 @@
 import { site, stats, nav } from "../config.mjs";
-import { processes, products, industries, timeline as tl, qualitySteps } from "../data.mjs";
-import { pick, href, partHref, btn, secHead, marquee, statBand, productCard, industryCard, timeline, quoteBand, eyebrow, arrow } from "../ui.mjs";
+import { processes, products, industries, qualitySteps } from "../data.mjs";
+import { pick, href, partHref, btn, secHead, marquee, statBand, productCard, industryCard, quoteBand, eyebrow, arrow } from "../ui.mjs";
 
 export const key = "";
 export const meta = {
   en: {
     title: "FandJ Technology — Precision CNC turning, milling & stamping from Dongguan",
-    desc: "A 4,500 m² hardware factory in Dongguan since 1999: CNC turning, milling, automatic lathing and stamping to ±0.02 mm, with ISO 9001:2015 quality and export paperwork. Bilingual EN/ZH."
+    desc: "A 4,500 m² hardware factory in Dongguan since 2014: CNC turning, milling, automatic lathing and stamping to ±0.02 mm, with ISO 9001:2015 quality and export paperwork. Bilingual EN/ZH."
   },
   zh: {
     title: site.name.zh + "精密五金 — 东莞数控车削、铣削与冲压加工",
-    desc: "1999 年创立于东莞的 4,500 m² 五金工厂：数控车削、铣削、自动车床与冲压，常规公差 ±0.02 mm，ISO 9001:2015 质量体系与完整出口文件。中英双语。"
+    desc: "2014 年创立于东莞的 4,500 m² 五金工厂：数控车削、铣削、自动车床与冲压，常规公差 ±0.02 mm，ISO 9001:2015 质量体系与完整出口文件。中英双语。"
   }
 };
 
@@ -19,7 +19,7 @@ function hero(lang) {
   return `<section class="hero">
   <div class="shell hero__in">
     <div class="hero__txt">
-      <p class="eyebrow eyebrow--line">${zh ? "东莞 · 始于 1999" : "Dongguan · since 1999"}</p>
+      <p class="eyebrow eyebrow--line">${zh ? "东莞 · 始于 2014" : "Dongguan · since 2014"}</p>
       <h1><span class="hero__l1">${zh ? "让大产品成立的" : "The small parts"}</span><span class="hero__l2">${zh ? "小零件。" : "that make big products work."}</span></h1>
       <p class="hero__lede">${zh
         ? "数控车削、铣削、自动车床与冲压——从 1 件打样到百万件量产，一套工艺、一个厂区、一份可核对的检验报告。"
@@ -55,11 +55,10 @@ function intro(lang) {
         ? "五金件很少被看见，但它们决定一台设备是「能用」还是「好用」。我们的工作是把图纸上的公差，稳定地做在第一件、第一千件和第一万件上。"
         : "Hardware is rarely seen, but it decides whether a machine feels right or merely works. Our job is to put the drawing's tolerance on part one, part one-thousand and part ten-thousand — the same way."}</p>
       <p>${zh
-        ? "1999 年在东莞凤岗起步，如今 4,500 m² 厂区内有 100 多台设备、100 多位同事，车、铣、冲压、表面处理与检测在同一屋檐下。二代接手车间与业务，客户遍布欧洲、北美与东南亚。"
-        : "We started in Fenggang, Dongguan in 1999. Today a 4,500 m² plant holds 100+ machines and 100+ colleagues, with turning, milling, stamping, finishing and metrology under one roof. The second generation runs the floor and the office; customers sit in Europe, North America and Southeast Asia."}</p>
+        ? "我们的工厂在东莞凤岗。如今 4,500 m² 厂区内有 100 多台设备、100 多位同事，车、铣、冲压、表面处理与检测在同一屋檐下。客户遍布欧洲、北美与东南亚。"
+        : "Our factory is in Fenggang, Dongguan. Today a 4,500 m² plant holds 100+ machines and 100+ colleagues, with turning, milling, stamping, finishing and metrology under one roof. Customers sit in Europe, North America and Southeast Asia."}</p>
       <ul class="intro__facts">
-        <li><b>1999</b><span>${zh ? "创立年份" : "Founded"}</span></li>
-        <li><b>2003</b><span>${zh ? "开始直接出口" : "Direct export"}</span></li>
+        <li><b>2014</b><span>${zh ? "创立年份" : "Founded"}</span></li>
         <li><b>±0.01</b><span>${zh ? "最紧公差 (mm)" : "Tightest (mm)"}</span></li>
         <li><b>24h</b><span>${zh ? "产线运行" : "Production"}</span></li>
       </ul>
@@ -182,20 +181,6 @@ function inds(lang) {
 </section>`;
 }
 
-function times(lang) {
-  const zh = lang === "zh";
-  return `<section class="times">
-  <div class="shell times__in">
-    <div class="times__head" data-reveal>
-      ${eyebrow(zh ? "时间线" : "Since 1999", "07")}
-      <h2>${zh ? "二十六年，一个车间长成一座工厂。" : "Twenty-six years, one workshop into one plant."}</h2>
-      <a class="link-more" href="${href(lang, "about")}">${zh ? "关于" + site.name.zh : "About FandJ Technology"}${arrow()}</a>
-    </div>
-    ${timeline(lang, tl)}
-  </div>
-</section>`;
-}
-
 function showcase(lang) {
   const zh = lang === "zh";
   const picks = [products[0], products[6], products[12]];
@@ -268,7 +253,7 @@ function talk(lang) {
   return `<section class="talk">
   <div class="shell talk__in">
     <div class="talk__txt" data-reveal>
-      ${eyebrow(zh ? "联系" : "Contact", "08")}
+      ${eyebrow(zh ? "联系" : "Contact", "07")}
       <h2>${zh ? "和给你报价的人直接说。" : "Talk to the person who quotes."}</h2>
       <p class="lead">${zh
         ? "没有客服队列。邮件进来，报价工程师当天看；图纸有问题，我们会直接告诉你哪一处做不了、怎么改更便宜。"
@@ -298,7 +283,7 @@ function talk(lang) {
 
 export function body(lang) {
   return hero(lang) + marquee(lang) + statBand(lang, stats) + intro(lang) + showcase(lang) + caps(lang) +
-    parts(lang) + process(lang) + fstrip(lang) + quality(lang) + inds(lang) + times(lang) + talk(lang) +
+    parts(lang) + process(lang) + fstrip(lang) + quality(lang) + inds(lang) + talk(lang) +
     quoteBand(lang, {
       title: lang === "zh" ? "把零件发给我们，我们告诉你怎么做。" : "Send the part. We will tell you how to make it.",
       text: lang === "zh"
@@ -316,7 +301,7 @@ export function jsonld(lang) {
     legalName: pick(site.legal, lang),
     url: site.url,
     logo: site.url + "/assets/img/favicon.svg",
-    foundingDate: "1999",
+    foundingDate: "2014",
     email: site.contact.email,
     telephone: site.contact.phone,
     address: {

@@ -11,7 +11,7 @@ export const site = {
   },
   ogImage: "https://www.fengjing-tech.com/assets/img/factory-hero.webp",
   url: "https://www.fengjing-tech.com",
-  founded: 1999,
+  founded: 2014,
   languages: {
     en: { path: "", label: "EN", htmlLang: "en", switchLabel: "中文" },
     zh: { path: "zh", label: "中文", htmlLang: "zh-CN", switchLabel: "EN" }
@@ -31,11 +31,11 @@ export const site = {
     directions: "https://www.google.com/maps/dir/?api=1&destination=22.7449,114.1477"
   },
   contact: {
-    phone: "+86 139 2280 5209",
-    phoneHref: "+8613922805209",
+    phone: "+86 13510000127",
+    phoneHref: "+8613510000127",
     email: "miki.cao@fengjing-tech.com",
-    whatsapp: "+86 139 2280 5209",
-    whatsappHref: "https://wa.me/8613922805209",
+    whatsapp: "+86 13510000127",
+    whatsappHref: "https://wa.me/8613510000127",
     address: {
       en: "No. 5 Longnan Road, Longnan Industrial Park, Youganpu, Fenggang Town, Dongguan, Guangdong, China",
       zh: "广东省东莞市凤岗镇油甘埔龙南工业区龙南路 5 号"
@@ -68,7 +68,7 @@ export const nav = [
 ];
 
 export const stats = [
-  { value: 1999, prefix: "", suffix: "", label: { en: "Founded in Dongguan", zh: "创立于东莞" }, note: { en: "Family-run, second generation", zh: "家族企业，二代经营" } },
+  { value: 2014, prefix: "", suffix: "", label: { en: "Founded in Dongguan", zh: "创立于东莞" }, note: { en: "Fenggang, Dongguan", zh: "东莞凤岗" } },
   { value: 4500, prefix: "", suffix: " m²", label: { en: "Plant under one roof", zh: "单一厂区面积" }, note: { en: "Turning, milling, stamping, lab", zh: "车、铣、冲压与实验室" } },
   { value: 100, prefix: "", suffix: "+", label: { en: "Machines on three shifts", zh: "三班运行设备" }, note: { en: "48 CNC lathes, 38 machining centres", zh: "48 台数控车床、38 台加工中心" } },
   { value: 0.02, prefix: "±", suffix: " mm", decimals: 2, label: { en: "Typical tolerance", zh: "常规公差" }, note: { en: "Down to ±0.01 mm on request", zh: "可按要求做到 ±0.01 mm" } }
