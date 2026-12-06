@@ -197,8 +197,10 @@ DNS at Aliyun (do not touch the existing MX records for `fengjing-tech.com`):
 | `@` | A | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
 | `www` | CNAME | `dingjinjin-chihiro.github.io` |
 
-Then set **Settings → Pages → Custom domain** to `www.fengjing-tech.com`, wait for the DNS
-check, and enable **Enforce HTTPS**.
+The custom domain is active and the certificate covers both `fengjing-tech.com` and
+`www.fengjing-tech.com`; **Enforce HTTPS** is enabled. If the Pages site is recreated, set
+**Settings → Pages → Custom domain** to `www.fengjing-tech.com`, wait for the DNS check, and
+enable **Enforce HTTPS**.
 
 ---
 
@@ -338,5 +340,6 @@ https://dingjinjin-chihiro.github.io/xingyoujia-global/）。canonical 使用 `w
 | `@` | A | `185.199.108.153`、`185.199.109.153`、`185.199.110.153`、`185.199.111.153` |
 | `www` | CNAME | `dingjinjin-chihiro.github.io` |
 
-然后在 GitHub 仓库 **Settings → Pages → Custom domain** 填 `www.fengjing-tech.com`，等 DNS
-检查通过后勾选 **Enforce HTTPS**。
+自定义域与证书已生效，**Enforce HTTPS** 已开启。如果以后重建 Pages 站点，在 GitHub 仓库
+**Settings → Pages → Custom domain** 填 `www.fengjing-tech.com`，等 DNS 检查通过后勾选
+**Enforce HTTPS**。
