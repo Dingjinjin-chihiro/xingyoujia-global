@@ -3,7 +3,7 @@ import { href, btn } from "../ui.mjs";
 
 export const key = "404";
 export const meta = {
-  en: { title: "Page not found — FandJ Technology", desc: "This page does not exist. Start from the homepage, the parts catalogue or the contact page." },
+  en: { title: "Page not found — FengJing Tech", desc: "This page does not exist. Start from the homepage, the parts catalogue or the contact page." },
   zh: { title: "页面不存在 — " + site.name.zh, desc: "这个页面不存在。可以从首页、产品目录或联系页面重新开始。" }
 };
 

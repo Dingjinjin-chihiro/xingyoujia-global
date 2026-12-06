@@ -10,7 +10,7 @@ export const altHref = (lang, key) => href(other(lang), key);
 export const partHref = (lang, slug) => (lang === "zh" ? "/zh/parts/" : "/parts/") + slug + "/";
 // Asset versions: bump both numbers whenever main.css or main.js change, so a cached
 // copy of one file never pairs with an older copy of the other.
-export const V = { css: "6", js: "8" };
+export const V = { css: "7", js: "8" };
 
 const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -77,11 +77,7 @@ export function header(lang, key) {
 <header class="head" data-head>
   <div class="shell head__in">
     <a class="brand" href="${href(lang)}">
-      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-        <rect x="3.5" y="3.5" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.4"/>
-        <circle cx="16" cy="16" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/>
-        <circle cx="16" cy="16" r="1.8" fill="#d93a1a"/>
-      </svg>
+      <img class="brand__mark" src="/assets/img/fengjing-mark.webp" alt="" width="176" height="128" decoding="async">
       <span class="brand__txt"><b>${site.word}</b><i>${pick(site.descriptor, lang)}</i></span>
     </a>
     <nav class="nav" id="site-nav" aria-label="${L("Primary", "主导航")}">

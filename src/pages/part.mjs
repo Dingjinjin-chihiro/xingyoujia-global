@@ -51,7 +51,7 @@ export function meta(lang, p) {
   const name = pick(p.name, lang);
   const blurb = pick(p.blurb, lang);
   return {
-    title: name + " — " + catLabel(lang, p) + " | " + (lang === "zh" ? site.name.zh : site.word),
+    title: name + " — " + catLabel(lang, p) + " | " + site.name[lang],
     desc: blurb.length > 155 ? blurb.slice(0, 152) + "…" : blurb
   };
 }
@@ -134,8 +134,8 @@ export function body(lang, p) {
       ${specTable(lang, p)}
       <p class="part__note">${L(
         lang,
-        "Values are for the route above at the stated quantity. Tighter tolerance, another material or a different finish is a conversation, not a rejection — send the drawing.",
-        "以上数值对应上表工艺与所述批量。更紧的公差、其他材料或不同表面处理都可以谈，不是拒绝的理由——把图纸发来。"
+        "以上数值对应上表工艺与所述批量。更紧的公差、其他材料或不同表面处理都可以谈，不是拒绝的理由——把图纸发来。",
+        "Values are for the route above at the stated quantity. Tighter tolerance, another material or a different finish is a conversation, not a rejection — send the drawing."
       )}</p>
     </div>
     <div class="part__col" data-reveal data-delay="1">
@@ -170,8 +170,8 @@ ${quoteBand(lang, {
     title: L(lang, "把这个零件的图纸发来。", "Send the drawing for this part."),
     text: L(
       lang,
-      "A STEP file and a quantity is enough to start. We answer with the route, the tolerance we can hold and a price band within one working day.",
-      "一个 STEP 文件加数量就可以开始。我们会在一个工作日内回复工艺路线、可保证的公差与价格区间。"
+      "一个 STEP 文件加数量就可以开始。我们会在一个工作日内回复工艺路线、可保证的公差与价格区间。",
+      "A STEP file and a quantity is enough to start. We answer with the route, the tolerance we can hold and a price band within one working day."
     )
   })}`;
 }

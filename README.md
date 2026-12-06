@@ -1,7 +1,7 @@
-# FANDJ TECH — precision hardware, bilingual static site
+# FENGJING TECH — precision hardware, bilingual static site
 
-A bilingual (EN / 中文) site for **FANDJ TECH / 峰井科技**. The legal entity is Shenzhen
-FandJ Technology Co., Ltd. (深圳市峰井科技有限公司); the factory it operates is in Fenggang,
+A bilingual (EN / 中文) site for **FENGJING TECH / 峰井科技**. The legal entity is Shenzhen
+FengJing Technology Co., Ltd. (深圳市峰井科技有限公司); the factory it operates is in Fenggang,
 Dongguan: CNC turning, milling, automatic lathing, stamping, sheet metal with laser welding,
 plastics, grinding, assembly and inspection. 4,500 m², founded 2014 in Fenggang, Dongguan.
 
@@ -54,6 +54,13 @@ display name. `site.name.zh`, `site.descriptor.zh`, every page title, image `alt
 `name` derive from it; change that one line and rebuild. The English wordmark (`site.word`,
 `site.name.en`), canonical domain (`site.url`) and legal entity (`site.legal.zh`) are separate:
 a different Chinese name may imply a different pinyin, domain or registered company.
+
+**Logo.** The header uses `assets/img/fengjing-mark.webp`, a mark-only crop of the supplied
+`assets/img/fengjing-logo.jpg`; the full lockup is kept for JSON-LD and future replacement. The
+mark is 44×32, `object-fit: contain`, with `mix-blend-mode: multiply` on the paper theme and a
+white plate on the dark theme. `assets/img/favicon.svg` is a simplified 32 px vector because the
+raster mark is unreadable at favicon size. Replace the mark with a transparent SVG when design
+supplies one; no HTML change is needed.
 
 ## Navigation
 
@@ -206,10 +213,10 @@ enable **Enforce HTTPS**.
 
 ---
 
-# 峰井科技 FANDJ TECH · 双语静态官网（中文）
+# 峰井科技 FENGJING TECH · 双语静态官网（中文）
 
-为 **峰井科技 / FANDJ TECH** 做的双语站点（EN / 中文）；法律主体为深圳市峰井科技有限公司
-（Shenzhen FandJ Technology Co., Ltd.）。工厂是真实的：2014 年创立于东莞凤岗，
+为 **峰井科技 / FENGJING TECH** 做的双语站点（EN / 中文）；法律主体为深圳市峰井科技有限公司
+（Shenzhen FengJing Technology Co., Ltd.）。工厂是真实的：2014 年创立于东莞凤岗，
 4,500 m²，100 多台设备，车削、铣削、自动车床、冲压、钣金激光焊接、塑料件、磨削与装配。
 
 **纯手写静态站**，由一个小 Node 脚本生成：没有框架、没有前端路由、没有第三方运行时、没有 Cookie、
@@ -238,13 +245,19 @@ python -m http.server 8101
 ## 内容维护
 
 所有可见文案都是 `src/` 里的 `{ en, zh }` 对照（8 道工序、15 个零件、6 个行业、材料、表面处理、
-公差、设备、资质、产能、团队、文件、时间线、FAQ）。改内容 → `node build.mjs` → 提交生成的 HTML，
+公差、设备、资质、产能、文件、FAQ）。改内容 → `node build.mjs` → 提交生成的 HTML，
 就是全部发布步骤。
 
 **品牌名。** `src/config.mjs` 顶部的 `brandZh` 是中文展示名的唯一来源：`site.name.zh`、
 `site.descriptor.zh`、各页 title、图片 `alt` 与 JSON-LD 的 `name` 都由它派生。改这一行再构建即可。
 英文 wordmark（`site.word`、`site.name.en`）、规范域（`site.url`）与法律主体（`site.legal.zh`）
 各自独立——换中文名可能同时意味着换拼音、换域名或换登记主体。
+
+**Logo。** 页头使用 `assets/img/fengjing-mark.webp`，由提供的 `assets/img/fengjing-logo.jpg`
+裁出图形部分；完整横版保留给 JSON-LD 与后续替换。图形尺寸 44×32、`object-fit: contain`，
+浅色主题用 `mix-blend-mode: multiply` 融入纸色，深色主题加一块白色底板。`assets/img/favicon.svg`
+是简化的 32 px 矢量版——原图缩到 favicon 尺寸已无法辨认。设计方给出透明 SVG 后直接替换该
+文件即可，无需改 HTML。
 
 ## 导航结构
 
@@ -256,7 +269,7 @@ python -m http.server 8101
 ## 站点内容
 
 - **首页**：工厂实拍首屏、行业跑马灯、四个数字滚动统计、“三件零件特写”展示、八道工序、
-  15 个零件网格、五道质量关卡、四张工厂实拍、行业、时间线与联系入口。
+  15 个零件网格、五道质量关卡、四张工厂实拍、行业与联系入口。
 - **服务**：六项导航里的服务页——从一张图纸到一箱成品、工艺路线即服务、四个合作阶段
   （打样、小批量、批量、装配交付）、质量摘要（链到能力页）与三个代表零件。
 - **制造能力**：八道自有工序（车削、铣削、自动车床、冲压、钣金与激光、工程塑料、磨削与表面、
@@ -270,9 +283,9 @@ python -m http.server 8101
   不会丢询盘。另有邮箱、电话/WhatsApp、工作时间与地图。
 - **地图**：本地拼接的 OpenStreetMap 图片（首屏不请求第三方），带工厂红针、地址与坐标；
   只有点击“打开交互地图”才创建 OSM iframe，同时常驻 Google 地图、OSM、高德与导航链接。
-- **关于 / 质量**：公司故事、时间线、价值观、六项资质（ISO 9001:2015、RoHS、出口资质、专利、
-  商标、检测报告）、分工序产能表、团队照片、实验室仪器、随箱文件与六条 FAQ。质量从能力页的
-  质量一节进入，不再单独占主导航项。
+- **关于 / 质量**：公司故事、工厂实拍、三条工作习惯、两项资质（ISO 9001:2015、SGS / 材质
+  证明）、分工序产能表、实验室仪器、随箱文件与六条 FAQ。质量从能力页的质量一节进入，不再
+  单独占主导航项。
 
 ## 设计
 

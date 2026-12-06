@@ -5,7 +5,7 @@ import { pick, href, btn, secHead, pageHero, quoteBand, eyebrow, arrow } from ".
 export const key = "capabilities";
 export const meta = {
   en: {
-    title: "Capabilities — CNC turning, milling, stamping, finishing | FandJ Technology",
+    title: "Capabilities — CNC turning, milling, stamping, finishing | FengJing Tech",
     desc: "Eight in-house processes on 100+ machines: CNC turning to ±0.01 mm, 38 machining centres, 26 automatic lathes, 12 presses, sheet metal and laser welding, machined plastics, grinding and assembly. Materials, finishes and tolerance table."
   },
   zh: {

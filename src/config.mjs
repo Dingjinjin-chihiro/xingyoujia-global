@@ -2,11 +2,11 @@
 const brandZh = "峰井科技";
 
 export const site = {
-  word: "FANDJ TECH",
-  name: { en: "FandJ Technology", zh: brandZh },
+  word: "FENGJING TECH",
+  name: { en: "FengJing Tech", zh: brandZh },
   descriptor: { en: "Precision Hardware", zh: brandZh + " · 精密五金" },
   legal: {
-    en: "Shenzhen FandJ Technology Co., Ltd.",
+    en: "Shenzhen FengJing Technology Co., Ltd.",
     zh: "深圳市峰井科技有限公司"
   },
   ogImage: "https://www.fengjing-tech.com/assets/img/factory-hero.webp",

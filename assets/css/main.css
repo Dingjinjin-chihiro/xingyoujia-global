@@ -185,7 +185,9 @@ html{scroll-padding-top:calc(var(--head-h) + 16px)}
 .head.is-stuck{background:var(--head-stuck);border-color:var(--line-2)}
 .head__in{display:flex;align-items:center;gap:22px;height:var(--head-h)}
 .brand{display:flex;align-items:center;gap:12px;flex:none}
-.brand__mark{width:30px;height:30px;color:var(--ink)}
+.brand__mark{width:44px;height:32px;object-fit:contain;flex:none;mix-blend-mode:multiply;border-radius:2px}
+html[data-theme="dark"] .brand__mark{background:#fff;mix-blend-mode:normal;padding:1px}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) .brand__mark{background:#fff;mix-blend-mode:normal;padding:1px}}
 .brand__txt{display:flex;flex-direction:column;line-height:1.05}
 .brand__txt b{font-family:var(--font-display);font-weight:800;font-size:15px;letter-spacing:.14em}
 .brand__txt i{font-style:normal;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:4px}
@@ -461,7 +463,7 @@ html.motion .marquee__track{animation:marquee 52s linear infinite}
 .foot__bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line-band);padding-block:18px;font-size:11.5px;color:var(--muted-band)}
 .foot__meta{font-family:var(--font-mono);letter-spacing:.1em;text-transform:uppercase}
 .foot__mark{line-height:0;margin-bottom:-1.2vw;user-select:none;overflow:hidden;text-align:center}
-.foot__mark::before{content:"FANDJ TECH";display:block;font-family:var(--font-display);font-weight:800;font-size:clamp(2.6rem,12.4vw,10.6rem);line-height:.78;letter-spacing:-.05em;color:rgba(242,237,227,.055)}
+.foot__mark::before{content:"FENGJING TECH";display:block;font-family:var(--font-display);font-weight:800;font-size:clamp(2.4rem,10.8vw,9.4rem);line-height:.78;letter-spacing:-.05em;color:rgba(242,237,227,.055)}
 @media (max-width:860px){.foot__top{grid-template-columns:1fr 1fr;row-gap:32px}.foot__brand{grid-column:1/-1}}
 
 /* ---------- page hero ---------- */

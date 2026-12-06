@@ -5,7 +5,7 @@ import { pick, href, btn, secHead, pageHero, quoteBand, eyebrow, arrow, productC
 export const key = "services";
 export const meta = {
   en: {
-    title: "Manufacturing services — prototype to production | FandJ Technology",
+    title: "Manufacturing services — prototype to production | FengJing Tech",
     desc: "CNC machining, stamping, sheet metal, machined plastics, finishing and assembly from one factory in Dongguan. Prototypes from one piece, production to a million, with first-article sign-off and export paperwork."
   },
   zh: {

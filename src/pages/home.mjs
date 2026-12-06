@@ -5,7 +5,7 @@ import { pick, href, partHref, btn, secHead, marquee, statBand, productCard, ind
 export const key = "";
 export const meta = {
   en: {
-    title: "FandJ Technology — Precision CNC turning, milling & stamping from Dongguan",
+    title: "FengJing Tech — Precision CNC turning, milling & stamping from Dongguan",
     desc: "A 4,500 m² hardware factory in Dongguan since 2014: CNC turning, milling, automatic lathing and stamping to ±0.02 mm, with ISO 9001:2015 quality and export paperwork. Bilingual EN/ZH."
   },
   zh: {
@@ -35,7 +35,7 @@ function hero(lang) {
       </ul>
     </div>
     <figure class="hero__fig" data-parallax>
-      <img src="/assets/img/factory-hero.webp" alt="${zh ? site.name.zh + "车间内的数控加工中心正在加工铝件" : "CNC machining centres cutting aluminium parts inside the FandJ Technology workshop"}" width="1536" height="1104" fetchpriority="high" decoding="async">
+      <img src="/assets/img/factory-hero.webp" alt="${zh ? site.name.zh + "车间内的数控加工中心正在加工铝件" : "CNC machining centres cutting aluminium parts inside the FengJing Tech workshop"}" width="1536" height="1104" fetchpriority="high" decoding="async">
       <figcaption><span>${zh ? "东莞 · 凤岗" : "Fenggang, Dongguan"}</span><span>${zh ? "4,500 m² · 100+ 台设备" : "4,500 m² · 100+ machines"}</span></figcaption>
     </figure>
   </div>
@@ -300,7 +300,7 @@ export function jsonld(lang) {
     name: pick(site.name, lang),
     legalName: pick(site.legal, lang),
     url: site.url,
-    logo: site.url + "/assets/img/favicon.svg",
+    logo: site.url + "/assets/img/fengjing-logo.jpg",
     foundingDate: "2014",
     email: site.contact.email,
     telephone: site.contact.phone,
