@@ -10,7 +10,7 @@ export const altHref = (lang, key) => href(other(lang), key);
 export const partHref = (lang, slug) => (lang === "zh" ? "/zh/parts/" : "/parts/") + slug + "/";
 // Asset versions: bump both numbers whenever main.css or main.js change, so a cached
 // copy of one file never pairs with an older copy of the other.
-export const V = { css: "6", js: "7" };
+export const V = { css: "6", js: "8" };
 
 const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

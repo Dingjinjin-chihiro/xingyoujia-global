@@ -167,8 +167,8 @@ node _r15-theme.mjs      # toggle, persistence, no-JS, theme-color, header width
 ## FormSubmit — activation and replies
 
 The form posts to `https://formsubmit.co/miki.cao@fengjing-tech.com`. FormSubmit is activated and
-every enquiry arrives as a table-formatted email. On submit, the buyer's email is copied into the
-hidden `_replyto` field, so hitting Reply goes to the buyer rather than to FormSubmit itself.
+every enquiry arrives as a table-formatted email. The buyer's email is posted as the standard
+`email` field, so FormSubmit sets Reply-To to the buyer and hitting Reply answers them directly.
 
 If the recipient changes, FormSubmit sends a new **one-time activation email** on the first
 submission; until it is confirmed, the AJAX call fails and the visitor gets the mail-draft
@@ -323,7 +323,7 @@ python -m http.server 8101
 ## FormSubmit 激活与回复地址
 
 表单提交到 `https://formsubmit.co/miki.cao@fengjing-tech.com`。FormSubmit 已激活，所有询盘都会以
-表格形式发到邮箱。提交时会把客户邮箱写入隐藏字段 `_replyto`，因此在邮件里点“回复”会回到客户，
+表格形式发到邮箱。客户邮箱用 FormSubmit 官方识别的 `email` 字段提交，因此邮件里的“回复”会回到客户，
 而不是回到 FormSubmit。
 
 如果以后更换收件地址，FormSubmit 会在第一次提交时向新地址发**激活邮件**；未确认前 AJAX 会失败，

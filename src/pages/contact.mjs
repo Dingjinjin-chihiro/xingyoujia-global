@@ -18,19 +18,20 @@ const c = site.contact;
 
 function field(id, label, opts) {
   const o = opts || {};
+  const name = o.name || id;
   const req = o.required ? ' required' : "";
   const star = o.required ? ' <span aria-hidden="true">*</span>' : "";
   const cls = "field" + (o.full ? " field--full" : "");
   let control;
   if (o.options) {
-    control = '<select id="' + id + '" name="' + id + '"' + req + ">" +
+    control = '<select id="' + id + '" name="' + name + '"' + req + ">" +
       '<option value="">' + o.placeholder + "</option>" +
       o.options.map(function (op) { return '<option value="' + op + '">' + op + "</option>"; }).join("") +
       "</select>";
   } else if (o.textarea) {
-    control = '<textarea id="' + id + '" name="' + id + '" rows="' + (o.rows || 5) + '"' + req + "></textarea>";
+    control = '<textarea id="' + id + '" name="' + name + '" rows="' + (o.rows || 5) + '"' + req + "></textarea>";
   } else {
-    control = '<input id="' + id + '" name="' + id + '"' + (o.type ? ' type="' + o.type + '"' : "") + req +
+    control = '<input id="' + id + '" name="' + name + '"' + (o.type ? ' type="' + o.type + '"' : "") + req +
       (o.inputmode ? ' inputmode="' + o.inputmode + '"' : "") +
       (o.autocomplete ? ' autocomplete="' + o.autocomplete + '"' : "") +
       (o.spellcheck === false ? ' spellcheck="false"' : "") + ">";
@@ -48,13 +49,12 @@ function formBlock(lang) {
   <input type="hidden" name="_template" value="table">
   <input type="hidden" name="_captcha" value="false">
   <input type="hidden" name="_next" value="${lang === "zh" ? form.next.zh : form.next.en}">
-  <input type="hidden" name="_replyto" value="">
   <p class="qform__honey"><label for="q-honey">${L(lang, "Leave this field empty", "请留空")}</label>
     <input id="q-honey" name="_honey" type="text" tabindex="-1" autocomplete="off"></p>
   <div class="qform__grid">
     ${field("q-name", L(lang, "Name", "姓名"), { required: true, autocomplete: "name" })}
     ${field("q-company", L(lang, "Company", "公司"), { autocomplete: "organization" })}
-    ${field("q-email", L(lang, "Email", "邮箱"), { required: true, type: "email", autocomplete: "email", spellcheck: false })}
+    ${field("q-email", L(lang, "Email", "邮箱"), { required: true, type: "email", name: "email", autocomplete: "email", spellcheck: false })}
     ${field("q-phone", L(lang, "Phone / WhatsApp", "电话 / WhatsApp"), { type: "tel", autocomplete: "tel" })}
     ${field("q-country", L(lang, "Country", "国家 / 地区"), { autocomplete: "country-name" })}
     ${field("q-part", L(lang, "Part or drawing no.", "零件号 / 图号"), {})}
