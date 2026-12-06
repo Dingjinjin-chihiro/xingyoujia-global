@@ -116,7 +116,7 @@ function mapBlock(lang) {
   return `<section class="map" id="map">
   <div class="shell">
     ${secHead(lang, {
-      num: "03",
+      num: "02",
       eyebrow: L(lang, "Find us", "找到我们"),
       title: L(lang, "A factory, not a trading office.", "是工厂，不是贸易办公室。"),
       lead: L(
@@ -176,7 +176,7 @@ export function body(lang) {
     `<section class="checklist">
   <div class="shell checklist__in">
     <div data-reveal>
-      ${eyebrow(L(lang, "Before you send", "发送之前"), "02")}
+      ${eyebrow(L(lang, "Before you send", "发送之前"), "03")}
       <h2>${L(lang, "What makes a quote good on the first try.", "怎样让第一次报价就靠谱。")}</h2>
       <p class="lead">${L(
         lang,
