@@ -149,8 +149,8 @@ function quality(lang) {
       ${eyebrow(zh ? "质量" : "Quality", "05")}
       <h2>${zh ? "看得见的检验，签字的报告。" : "Inspection you can see. Paperwork you can file."}</h2>
       <p>${zh
-        ? "每批料有材质证明，每套工艺有首件报告，每箱货有尺寸报告和 RoHS 声明。不是为了好看，是为了报关和审核时不用来回补文件。"
-        : "Material certificates by lot, first-article reports by setup, dimensional reports and RoHS declarations by shipment. Not decoration — it is what a customs broker or an auditor asks for."}</p>
+        ? "每批料有材质证明，每箱货有尺寸报告和 RoHS 声明。不是为了好看，是为了报关和审核时不用来回补文件。"
+        : "Material certificates by lot, dimensional reports and RoHS declarations by shipment. Not decoration — it is what a customs broker or an auditor asks for."}</p>
       <ul class="ticks ticks--lg">
         <li>${zh ? "材料分析仪复核合金牌号" : "Alloy grade verified with a material analyser"}</li>
         <li>${zh ? "首件全尺寸测量并拍照存档" : "First article measured fully, photographed and archived"}</li>
