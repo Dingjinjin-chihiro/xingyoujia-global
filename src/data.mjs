@@ -124,7 +124,7 @@ export const processes = [
     ),
     specs: [
       { k: p("Assembly", "装配"), v: p("Press, thread, adhesive", "压装、螺纹、点胶") },
-      { k: p("Inspection", "检验"), v: p("FAI + AQL sampling", "首件 + AQL 抽检") },
+      { k: p("Inspection", "检验"), v: p("First-piece + AQL sampling", "首件 + AQL 抽检") },
       { k: p("Traceability", "追溯"), v: p("Material lot + machine", "材料批号 + 机台") },
       { k: p("Documentation", "文件"), v: p("Report per shipment", "每批附报告") }
     ],
@@ -491,7 +491,6 @@ export const documents = [
   p("Commercial invoice and packing list", "商业发票与装箱单"),
   p("Material certificate for every lot", "每批材质证明"),
   p("Dimensional inspection report", "尺寸检验报告"),
-  p("First-article inspection (FAI) report", "首件检验（FAI）报告"),
   p("RoHS declaration of conformity", "RoHS 符合性声明"),
   p("Certificate of origin", "原产地证"),
   p("PPAP / ISIR pack on request", "按需提供 PPAP / ISIR 文件"),

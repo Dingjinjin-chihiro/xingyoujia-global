@@ -67,7 +67,7 @@ export function body(lang) {
       <li><b>${L(lang, "1 pc prototype", "1 件打样")}</b><span>${L(lang, "Machined from bar or plate, 7–12 days.", "棒料或板材直接加工，7–12 天。")}</span></li>
       <li><b>${L(lang, "Tooling when it pays", "该开模时开模")}</b><span>${L(lang, "We quote both routes and show the break-even.", "两条路线都报，并给出平衡点。")}</span></li>
       <li><b>${L(lang, "Finishing in-house", "表面处理自有")}</b><span>${L(lang, "Anodising, plating, blasting, assembly.", "阳极、电镀、喷砂、装配。")}</span></li>
-      <li><b>${L(lang, "Paperwork by default", "默认带文件")}</b><span>${L(lang, "Material cert, FAI, dimensional report.", "材质证明、首件报告、尺寸报告。")}</span></li>
+      <li><b>${L(lang, "Paperwork by default", "默认带文件")}</b><span>${L(lang, "Material cert, dimensional report.", "材质证明、尺寸报告。")}</span></li>
     </ul>
   </div>
 </section>` +

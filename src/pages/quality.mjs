@@ -96,8 +96,8 @@ export function body(lang) {
       title: L(lang, "Ask for the report before you commit.", "下单前先看报告。"),
       text: L(
         lang,
-        "We will send an example FAI report and material certificate for a comparable part, so you know exactly what will arrive in the box.",
-        "我们可以发一份同类零件的首件报告与材质证明样例，让你先看清箱子里会有什么。"
+        "We will send an example inspection report and material certificate for a comparable part, so you know exactly what will arrive in the box.",
+        "我们可以发一份同类零件的检验报告与材质证明样例，让你先看清箱子里会有什么。"
       )
     });
 }
