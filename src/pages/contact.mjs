@@ -48,6 +48,7 @@ function formBlock(lang) {
   <input type="hidden" name="_template" value="table">
   <input type="hidden" name="_captcha" value="false">
   <input type="hidden" name="_next" value="${lang === "zh" ? form.next.zh : form.next.en}">
+  <input type="hidden" name="_replyto" value="">
   <p class="qform__honey"><label for="q-honey">${L(lang, "Leave this field empty", "请留空")}</label>
     <input id="q-honey" name="_honey" type="text" tabindex="-1" autocomplete="off"></p>
   <div class="qform__grid">

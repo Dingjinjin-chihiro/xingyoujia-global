@@ -200,6 +200,8 @@
     var honey = quoteForm.querySelector('[name="_honey"]');
     var endpoint = quoteForm.getAttribute("data-endpoint");
     var nextUrl = (quoteForm.querySelector('[name="_next"]') || {}).value || "";
+    var replyToField = quoteForm.querySelector('[name="_replyto"]');
+    var emailField = quoteForm.querySelector("#q-email");
 
     var say = function (msg, ok) {
       if (!statusEl) return;
@@ -241,6 +243,7 @@
     };
 
     quoteForm.addEventListener("submit", function (e) {
+      if (replyToField && emailField) replyToField.value = emailField.value.trim();
       if (honey && honey.value) {
         e.preventDefault();
         return;

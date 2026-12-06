@@ -164,13 +164,16 @@ node _r16-shot.mjs       # services/nav screenshots into C:/PROJ/_tmp/r16/
 node _r15-theme.mjs      # toggle, persistence, no-JS, theme-color, header widths
 ```
 
-## FormSubmit — one-time activation
+## FormSubmit — activation and replies
 
-The form posts to `https://formsubmit.co/miki.cao@fengjing-tech.com`. FormSubmit sends a **one-time
-activation email** to that address on the first submission; the address must be confirmed once,
-after which every enquiry arrives as a table-formatted email. Until it is confirmed, the AJAX
-call fails and the visitor gets the mail-draft fallback plus the direct address and WhatsApp link,
-so no enquiry is lost. The recipient and the thank-you URLs live in `src/config.mjs` (`form`).
+The form posts to `https://formsubmit.co/miki.cao@fengjing-tech.com`. FormSubmit is activated and
+every enquiry arrives as a table-formatted email. On submit, the buyer's email is copied into the
+hidden `_replyto` field, so hitting Reply goes to the buyer rather than to FormSubmit itself.
+
+If the recipient changes, FormSubmit sends a new **one-time activation email** on the first
+submission; until it is confirmed, the AJAX call fails and the visitor gets the mail-draft
+fallback plus the direct address and WhatsApp link, so no enquiry is lost. The recipient and the
+thank-you URLs live in `src/config.mjs` (`form`).
 
 ## Accessibility notes
 
@@ -317,12 +320,15 @@ python -m http.server 8101
 | 配色模式 | 首屏跟随系统；页头按钮切换并写入 `xyj-theme`，刷新后保持；未锁定选择时跟随系统变化；无 JS 的深/浅页面都正确；`theme-color` 同步；360–1440 宽 0 脚本错误 |
 | 导航 | 1440 宽六项顺序正确；901 宽六项仍完整且页头三段不重叠；≤900 换成带标签的菜单按钮；无 JS 时菜单为静态整行列表、汉堡隐藏，六个入口与询价按钮均可读 |
 
-## FormSubmit 一次性激活
+## FormSubmit 激活与回复地址
 
-表单提交到 `https://formsubmit.co/miki.cao@fengjing-tech.com`。第一次提交时 FormSubmit 会向该邮箱发一封
-**激活邮件**，确认一次之后所有询盘都会以表格形式发到邮箱。未确认前 AJAX 会失败，访客会看到
-“已改用邮件客户端”的提示，并保留直邮地址与 WhatsApp 链接，询盘不会丢。收件地址与感谢页地址在
-`src/config.mjs` 的 `form` 里。
+表单提交到 `https://formsubmit.co/miki.cao@fengjing-tech.com`。FormSubmit 已激活，所有询盘都会以
+表格形式发到邮箱。提交时会把客户邮箱写入隐藏字段 `_replyto`，因此在邮件里点“回复”会回到客户，
+而不是回到 FormSubmit。
+
+如果以后更换收件地址，FormSubmit 会在第一次提交时向新地址发**激活邮件**；未确认前 AJAX 会失败，
+访客会看到“已改用邮件客户端”的提示，并保留直邮地址与 WhatsApp 链接，询盘不会丢。收件地址与感谢页
+地址在 `src/config.mjs` 的 `form` 里。
 
 ## 部署
 
