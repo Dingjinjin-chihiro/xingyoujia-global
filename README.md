@@ -55,14 +55,15 @@ display name. `site.name.zh`, `site.descriptor.zh`, every page title, image `alt
 `site.name.en`), canonical domain (`site.url`) and legal entity (`site.legal.zh`) are separate:
 a different Chinese name may imply a different pinyin, domain or registered company.
 
-**Logo.** The header uses a 44 px crop of the supplied dark/light SVG lockups, keeping the 3D F,
-its gear and the poster background: `assets/img/fengjing-mark-dark.svg` and
-`assets/img/fengjing-mark-light.svg` are the original artwork with `viewBox="320 300 520 520"`.
-The light theme uses the light-field crop and the dark theme uses the dark-field crop; the two
-swap with `data-theme`, with an OS `prefers-color-scheme` fallback. The HTML
-wordmark stays. `assets/img/favicon.svg` is a 32 px version of the dark crop, and the JSON-LD
-`logo` points at it. The old raster `fengjing-mark.webp` and `fengjing-logo.jpg` are kept only as
-source material and are no longer referenced by the site.
+**Logo.** The header uses the complete supplied dark/light SVG lockups at 64 px height, including
+the 3D F, its gears, the poster background and the FENGJING TECH wordmark:
+`assets/img/fengjing-logo-dark.svg` and `assets/img/fengjing-logo-light.svg` are byte-for-byte
+copies of the source files. The light theme uses the light artwork and the dark theme uses the
+dark artwork; the two swap with `data-theme`, with an OS `prefers-color-scheme` fallback. The
+HTML wordmark stays beside the image for readable copy. `assets/img/favicon.svg` remains a 32 px
+dark crop for the browser tab, and the JSON-LD `logo` points at the full dark SVG. The old raster
+`fengjing-mark.webp` and `fengjing-logo.jpg` are kept only as source material and are no longer
+referenced by the site.
 
 ## Navigation
 
@@ -255,12 +256,13 @@ python -m http.server 8101
 英文 wordmark（`site.word`、`site.name.en`）、规范域（`site.url`）与法律主体（`site.legal.zh`）
 各自独立——换中文名可能同时意味着换拼音、换域名或换登记主体。
 
-**Logo。** 页头使用设计方暗色/亮色 SVG 的 44 px 局部裁切，保留 3D F、齿轮与海报背景：
-`assets/img/fengjing-mark-dark.svg` 与 `assets/img/fengjing-mark-light.svg` 是原始画面，
-仅把 `viewBox` 改为 `320 300 520 520`。浅色主题用亮色版、深色主题用暗色版；两者随
-`data-theme` 切换，并用系统 `prefers-color-scheme` 兜底。HTML 文字字标保留。
-`assets/img/favicon.svg` 是暗色版 32 px 版本，JSON-LD 的 `logo` 指向它。旧位图
-`fengjing-mark.webp` 与 `fengjing-logo.jpg` 仅作为源材料保留，站点已不再引用。
+**Logo。** 页头使用设计方完整的暗色/亮色 SVG，高 64 px，保留 3D F、齿轮、海报背景与
+FENGJING TECH 字标：`assets/img/fengjing-logo-dark.svg` 与
+`assets/img/fengjing-logo-light.svg` 是源文件的逐字节副本。浅色主题用亮色版、深色主题用
+暗色版；两者随 `data-theme` 切换，并用系统 `prefers-color-scheme` 兜底。HTML 文字字标保留
+在图片旁，保证可读。`assets/img/favicon.svg` 仍是暗色版的 32 px 裁切，供浏览器标签页使用；
+JSON-LD 的 `logo` 指向完整的暗色 SVG。旧位图 `fengjing-mark.webp` 与 `fengjing-logo.jpg`
+仅作为源材料保留，站点已不再引用。
 
 ## 导航结构
 
