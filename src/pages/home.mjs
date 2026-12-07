@@ -300,7 +300,7 @@ export function jsonld(lang) {
     name: pick(site.name, lang),
     legalName: pick(site.legal, lang),
     url: site.url,
-    logo: site.url + "/assets/img/fengjing-logo.jpg",
+    logo: site.url + "/assets/img/favicon.svg",
     foundingDate: "2014",
     email: site.contact.email,
     telephone: site.contact.phone,
