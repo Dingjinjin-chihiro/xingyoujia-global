@@ -10,7 +10,7 @@ export const altHref = (lang, key) => href(other(lang), key);
 export const partHref = (lang, slug) => (lang === "zh" ? "/zh/parts/" : "/parts/") + slug + "/";
 // Asset versions: bump both numbers whenever main.css or main.js change, so a cached
 // copy of one file never pairs with an older copy of the other.
-export const V = { css: "11", js: "8" };
+export const V = { css: "12", js: "8" };
 
 const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -77,8 +77,8 @@ export function header(lang, key) {
 <header class="head" data-head>
   <div class="shell head__in">
     <a class="brand" href="${href(lang)}">
-      <img class="brand__mark brand__mark--light" src="/assets/img/fengjing-mark-dark.svg" alt="" width="44" height="44" decoding="async">
-      <img class="brand__mark brand__mark--dark" src="/assets/img/fengjing-mark-light.svg" alt="" width="44" height="44" decoding="async">
+      <img class="brand__mark brand__mark--light" src="/assets/img/fengjing-mark-light.svg" alt="" width="44" height="44" decoding="async">
+      <img class="brand__mark brand__mark--dark" src="/assets/img/fengjing-mark-dark.svg" alt="" width="44" height="44" decoding="async">
       <span class="brand__txt"><b>${site.word}</b><i>${pick(site.descriptor, lang)}</i></span>
     </a>
     <nav class="nav" id="site-nav" aria-label="${L("Primary", "主导航")}">
