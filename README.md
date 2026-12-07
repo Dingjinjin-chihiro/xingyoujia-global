@@ -58,8 +58,8 @@ a different Chinese name may imply a different pinyin, domain or registered comp
 **Logo.** The header uses a 44 px crop of the supplied dark/light SVG lockups, keeping the 3D F,
 its gear and the poster background: `assets/img/fengjing-mark-dark.svg` and
 `assets/img/fengjing-mark-light.svg` are the original artwork with `viewBox="320 300 520 520"`.
-The light theme uses the dark-field crop and the dark theme uses the light-field crop, so the mark
-stays legible; the two swap with `data-theme`, with an OS `prefers-color-scheme` fallback. The HTML
+The light theme uses the light-field crop and the dark theme uses the dark-field crop; the two
+swap with `data-theme`, with an OS `prefers-color-scheme` fallback. The HTML
 wordmark stays. `assets/img/favicon.svg` is a 32 px version of the dark crop, and the JSON-LD
 `logo` points at it. The old raster `fengjing-mark.webp` and `fengjing-logo.jpg` are kept only as
 source material and are no longer referenced by the site.
@@ -257,8 +257,8 @@ python -m http.server 8101
 
 **Logo。** 页头使用设计方暗色/亮色 SVG 的 44 px 局部裁切，保留 3D F、齿轮与海报背景：
 `assets/img/fengjing-mark-dark.svg` 与 `assets/img/fengjing-mark-light.svg` 是原始画面，
-仅把 `viewBox` 改为 `320 300 520 520`。浅色主题用暗色版、深色主题用亮色版，保证小尺寸下
-仍可辨认；两者随 `data-theme` 切换，并用系统 `prefers-color-scheme` 兜底。HTML 文字字标保留。
+仅把 `viewBox` 改为 `320 300 520 520`。浅色主题用亮色版、深色主题用暗色版；两者随
+`data-theme` 切换，并用系统 `prefers-color-scheme` 兜底。HTML 文字字标保留。
 `assets/img/favicon.svg` 是暗色版 32 px 版本，JSON-LD 的 `logo` 指向它。旧位图
 `fengjing-mark.webp` 与 `fengjing-logo.jpg` 仅作为源材料保留，站点已不再引用。
 
